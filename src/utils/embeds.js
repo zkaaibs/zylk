@@ -227,23 +227,23 @@ export function createEmbed({
 }
 
 const NOTIFICATION_DEFAULT_TITLES = {
-  success: 'Success',
+  success: 'Listo',
   error: 'Error',
-  info: 'Information',
-  warning: 'Warning',
-  primary: 'Notice',
+  info: 'Información',
+  warning: 'Advertencia',
+  primary: 'Aviso',
 };
 
 export const USER_ERROR_TITLES = {
-  validation: 'Invalid Input',
-  permission: 'Permission Denied',
-  configuration: 'Configuration Error',
-  database: 'Database Error',
-  network: 'Network Error',
-  discord_api: 'Discord API Error',
-  user_input: 'Input Error',
-  rate_limit: 'Too Fast',
-  unknown: 'Something Went Wrong',
+  validation: 'Dato no válido',
+  permission: 'Permiso denegado',
+  configuration: 'Error de configuración',
+  database: 'Error de base de datos',
+  network: 'Error de red',
+  discord_api: 'Error de la API de Discord',
+  user_input: 'Error en los datos',
+  rate_limit: 'Demasiado rápido',
+  unknown: 'Algo salió mal',
 };
 
 const USER_ERROR_COLORS = {
@@ -311,28 +311,28 @@ export function errorEmbed(title, detail = null, options = {}) {
 /** @param {string} titleOrBody - With one arg: body text. With two args: title and body. */
 export function successEmbed(title, body = '') {
   if (arguments.length === 1) {
-    return buildNotificationEmbed('Success', title, 'success');
+    return buildNotificationEmbed('Listo', title, 'success');
   }
 
-  return buildNotificationEmbed(title || 'Success', body, 'success');
+  return buildNotificationEmbed(title || 'Listo', body, 'success');
 }
 
 /** @param {string} titleOrBody - With one arg: body text. With two args: title and body. */
 export function infoEmbed(title, body = '') {
   if (arguments.length === 1) {
-    return buildNotificationEmbed('Information', title, 'info');
+    return buildNotificationEmbed('Información', title, 'info');
   }
 
-  return buildNotificationEmbed(title || 'Information', body, 'info');
+  return buildNotificationEmbed(title || 'Información', body, 'info');
 }
 
 /** @param {string} titleOrBody - With one arg: body text. With two args: title and body. */
 export function warningEmbed(title, body = '') {
   if (arguments.length === 1) {
-    return buildNotificationEmbed('Warning', title, 'warning');
+    return buildNotificationEmbed('Advertencia', title, 'warning');
   }
 
-  return buildNotificationEmbed(title || 'Warning', body, 'warning');
+  return buildNotificationEmbed(title || 'Advertencia', body, 'warning');
 }
 
 export function formatUser(user) {

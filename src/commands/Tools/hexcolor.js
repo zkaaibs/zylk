@@ -8,10 +8,10 @@ import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('hexcolor')
-        .setDescription('Generate a random hex color with preview')
+        .setDescription('Genera un color hex al azar con vista previa')
         .addStringOption(option =>
             option.setName('color')
-                .setDescription('Specific hex color (e.g., #FF5733 or FF5733)')
+                .setDescription('Color hex concreto (p. ej., #FF5733 o FF5733)')
                 .setRequired(false)),
 
     async execute(interaction) {
@@ -27,7 +27,7 @@ export default {
                 } else {
                     hexColor = hexColor.replace('#', '');
                     if (!/^[0-9A-Fa-f]{3,6}$/.test(hexColor)) {
-                        return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Please provide a valid hex code.\n\n**Valid formats:**\n• `#FF5733` (with hash)\n• `FF5733` (without hash)\n• `F57` (3-digit shorthand)\n\n**Invalid:** `#GG5733` (G is not a hex digit)' });
+                        return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Indica un código hex válido.\n\n**Formatos:**\n• `#FF5733` (con #)\n• `FF5733` (sin #)\n• `F57` (abreviado)\n\n**No válido:** `#GG5733` (G no es un dígito hex)' });
                     }
 
                     if (hexColor.length === 3) {
@@ -49,22 +49,25 @@ export default {
                 const colorName = getColorName(hexColor);
 
                 const embed = successEmbed(
-                    '🎨 Color Information',
-                    `**Hex:** \`${hexColor}\`\n` +
-                    `**RGB:** \`rgb(${r}, ${g}, ${b})\`\n` +
-                    `**HSL:** \`${rgbToHsl(r, g, b)}\`\n` +
-                    `**Name:** ${colorName || 'Custom Color'}`
+                    '🎨 Información del color',
+                    `**Hex:** \`${hexColor}\`
+` +
+                    `**RGB:** \`rgb(${r}, ${g}, ${b})\`
+` +
+                    `**HSL:** \`${rgbToHsl(r, g, b)}\`
+` +
+                    `**Nombre:** ${colorName || 'Color personalizado'}`
                 )
                     .setColor(hexColor)
                     .setImage(colorPreviewUrl);
 
                 if (isRandom) {
-                    embed.setFooter({ text: 'Randomly generated color' });
+                    embed.setFooter({ text: 'Color generado al azar' });
                 }
 
                 await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });
             },
-            'Failed to generate color information. Please try again.',
+            'No se pudo generar la información del color. Inténtalo de nuevo.',
             {
                 autoDefer: true,
                 deferOptions: { flags: MessageFlags.Ephemeral }
@@ -96,26 +99,26 @@ h = s = 0;
 
 function getColorName(hex) {
     const colors = {
-        '#FF0000': 'Red',
-        '#00FF00': 'Green',
-        '#0000FF': 'Blue',
-        '#FFFF00': 'Yellow',
+        '#FF0000': 'Rojo',
+        '#00FF00': 'Verde',
+        '#0000FF': 'Azul',
+        '#FFFF00': 'Amarillo',
         '#FF00FF': 'Magenta',
-        '#00FFFF': 'Cyan',
-        '#000000': 'Black',
-        '#FFFFFF': 'White',
-        '#808080': 'Gray',
-        '#FFA500': 'Orange',
-        '#800080': 'Purple',
-        '#A52A2A': 'Brown',
-        '#FFC0CB': 'Pink',
-        '#008000': 'Dark Green',
-        '#000080': 'Navy',
-        '#FFD700': 'Gold',
-        '#C0C0C0': 'Silver',
-        '#FF6347': 'Tomato',
-        '#40E0D0': 'Turquoise',
-        '#E6E6FA': 'Lavender'
+        '#00FFFF': 'Cian',
+        '#000000': 'Negro',
+        '#FFFFFF': 'Blanco',
+        '#808080': 'Gris',
+        '#FFA500': 'Naranja',
+        '#800080': 'Morado',
+        '#A52A2A': 'Marrón',
+        '#FFC0CB': 'Rosa',
+        '#008000': 'Verde oscuro',
+        '#000080': 'Azul marino',
+        '#FFD700': 'Dorado',
+        '#C0C0C0': 'Plata',
+        '#FF6347': 'Tomate',
+        '#40E0D0': 'Turquesa',
+        '#E6E6FA': 'Lavanda'
     };
     
     if (colors[hex.toUpperCase()]) {
@@ -136,5 +139,5 @@ function getColorName(hex) {
         }
     }
     
-    return minDistance < 1000000 ? `Close to ${closestColor}` : null;
+    return minDistance < 1000000 ? `Parecido a ${closestColor}` : null;
 }

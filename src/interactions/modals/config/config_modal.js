@@ -29,7 +29,7 @@ function parseValue(key, rawValue) {
         }
         const id = extractId(value);
         if (!id) {
-            throw new Error('Please provide a valid mention or ID.');
+            throw new Error('Indica una mención o ID válido.');
         }
         return id;
     }
@@ -41,12 +41,12 @@ function parseValue(key, rawValue) {
         if (['no', 'false', 'disabled', 'disable'].includes(value.toLowerCase())) {
             return false;
         }
-        throw new Error('Please enter either yes or no.');
+        throw new Error('Escribe yes o no.');
     }
 
     if (key === 'prefix') {
         if (value.length < 1 || value.length > 10 || /\s/.test(value)) {
-            throw new Error('Prefix must be 1-10 characters with no spaces.');
+            throw new Error('El prefijo debe tener entre 1 y 10 caracteres, sin espacios.');
         }
         return value;
     }
@@ -58,7 +58,7 @@ function resolveModalValue(key, interaction) {
     if (key === 'logChannelId') {
         const channelId = interaction.fields.getField('log_channel')?.values?.[0];
         if (!channelId) {
-            throw new Error('Please select a log channel.');
+            throw new Error('Elige un canal de registro.');
         }
         return channelId;
     }
@@ -66,7 +66,7 @@ function resolveModalValue(key, interaction) {
     if (key === 'modRole') {
         const roleId = interaction.fields.getField('mod_role')?.values?.[0];
         if (!roleId) {
-            throw new Error('Please select a moderator role.');
+            throw new Error('Elige un rol de moderador.');
         }
         return roleId;
     }
@@ -78,15 +78,15 @@ function resolveModalValue(key, interaction) {
 function buildSuccessMessage(key, value, guild) {
     if (key === 'logChannelId') {
         const channel = guild?.channels?.cache?.get(value);
-        return `Log channel set to ${channel ?? `<#${value}>`}.`;
+        return `Canal de registro definido: ${channel ?? `<#${value}>`}.`;
     }
 
     if (key === 'modRole') {
         const role = guild?.roles?.cache?.get(value);
-        return `Moderator role set to ${role ?? `<@&${value}>`}.`;
+        return `Rol de moderador definido: ${role ?? `<@&${value}>`}.`;
     }
 
-    return `The setting \`${key}\` has been updated successfully.`;
+    return `El ajuste \`${key}\` se ha actualizado.`;
 }
 
 export default {
@@ -99,12 +99,12 @@ export default {
             await ConfigService.updateSetting(interaction.client, guildId, key, value, interaction.user.id);
 
             await interaction.reply({
-                embeds: [successEmbed('Configuration Updated', buildSuccessMessage(key, value, interaction.guild))],
+                embeds: [successEmbed('Configuración actualizada', buildSuccessMessage(key, value, interaction.guild))],
                 flags: MessageFlags.Ephemeral,
             });
         } catch (error) {
             logger.error('Config modal handler error:', error);
-            await replyUserError(interaction, { type: ErrorTypes.CONFIGURATION, message: error.message || 'Please try again.' });
+            await replyUserError(interaction, { type: ErrorTypes.CONFIGURATION, message: error.message || 'Inténtalo de nuevo.' });
         }
     },
 };

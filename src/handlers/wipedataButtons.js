@@ -114,13 +114,19 @@ const wipedataConfirmHandler = {
       }
 
       const successMessage =
-        `✅ **Your data has been successfully wiped!**\n\n` +
-        `**Records Deleted:** ${deletedCount}\n\n` +
-        `Your account has been reset to default values. You can now start fresh!\n\n` +
-        `*All your economy balance, levels, items, and personal data have been removed.*`;
+        `✅ **¡Tus datos se han borrado!**
+
+` +
+        `**Registros borrados:** ${deletedCount}
+
+` +
+        `Tu cuenta vuelve a los valores iniciales. ¡Puedes empezar de cero!
+
+` +
+        `*Se han eliminado tu saldo, niveles, artículos y datos personales.*`;
 
       await interaction.editReply({
-        embeds: [successEmbed('Data Wipe Complete', successMessage)],
+        embeds: [successEmbed('Datos borrados', successMessage)],
         components: []
       });
 
@@ -132,7 +138,7 @@ const wipedataConfirmHandler = {
     } catch (error) {
       logger.error('Wipedata confirm button handler error:', error);
       
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'An error occurred while wiping your data. Please try again later or contact support.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Se produjo un error al borrar tus datos. Inténtalo más tarde o contacta con soporte.' });
     }
   }
 };
@@ -144,8 +150,8 @@ const wipedataCancelHandler = {
       await interaction.update({
         embeds: [
           createEmbed({
-            title: '❌ Data Wipe Cancelled',
-            description: 'Your data has been preserved. Your account remains unchanged.',
+            title: '❌ Borrado cancelado',
+            description: 'Tus datos se conservan. Tu cuenta no ha cambiado.',
             color: 'info'
           })
         ],
@@ -157,7 +163,7 @@ const wipedataCancelHandler = {
       logger.error('Wipedata cancel button handler error:', error);
       
       if (!interaction.replied && !interaction.deferred) {
-        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Could not cancel data wipe.' });
+        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo cancelar el borrado.' });
       }
     }
   }

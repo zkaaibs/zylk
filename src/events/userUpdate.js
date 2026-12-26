@@ -19,12 +19,12 @@ export default {
 
       if (usernameChanged) {
         fields.push({
-          name: '🏷️ Old Username',
+          name: '🏷️ Nombre anterior',
           value: oldUser.username,
           inline: true
         });
         fields.push({
-          name: '🏷️ New Username',
+          name: '🏷️ Nombre nuevo',
           value: newUser.username,
           inline: true
         });
@@ -32,12 +32,12 @@ export default {
 
       if (discriminatorChanged) {
         fields.push({
-          name: '🔢 Old Tag',
+          name: '🔢 Etiqueta anterior',
           value: `#${oldUser.discriminator}`,
           inline: true
         });
         fields.push({
-          name: '🔢 New Tag',
+          name: '🔢 Etiqueta nueva',
           value: `#${newUser.discriminator}`,
           inline: true
         });
@@ -52,11 +52,11 @@ export default {
           guildId: guild.id,
           eventType: EVENT_TYPES.MEMBER_NAME_CHANGE,
           data: {
-            description: `${newUser.tag} updated their username`,
+            description: `${newUser.tag} cambió su nombre de usuario`,
             userId: newUser.id,
             fields: [
               {
-                name: '👤 User',
+                name: '👤 Usuario',
                 value: `${newUser.tag} (${newUser.id})`,
                 inline: true
               },

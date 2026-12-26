@@ -42,25 +42,25 @@ export function messageHasPanelMarker(message, { buttonCustomId, selectCustomId 
     return false;
 }
 
-export function formatPanelStatusField(panelStatus, { repostHint = 'Repost Panel' } = {}) {
+export function formatPanelStatusField(panelStatus, { repostHint = 'Volver a publicar' } = {}) {
     if (!panelStatus) return '`Unknown`';
 
     if (panelStatus.exists) {
         return panelStatus.message?.url
-            ? `✅ Active — [view panel](${panelStatus.message.url})`
-            : '✅ Active';
+            ? `✅ Activo — [ver panel](${panelStatus.message.url})`
+            : '✅ Activo';
     }
 
     if (panelStatus.reason === 'channel_missing') {
-        return '⚠️ Panel channel missing or deleted';
+        return '⚠️ El canal del panel falta o se eliminó';
     }
 
     if (panelStatus.reason === 'panel_deleted') {
-        return `⚠️ Panel message was deleted — use **${repostHint}** below`;
+        return `⚠️ Se eliminó el mensaje del panel — usa **${repostHint}** abajo`;
     }
 
     if (panelStatus.reason === 'no_channel') {
-        return '⚠️ No panel channel configured';
+        return '⚠️ No hay canal de panel configurado';
     }
 
     return '`Unknown`';

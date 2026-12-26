@@ -52,7 +52,7 @@ const VerificationConfigSchema = z
     messageId: z.string().nullable().optional(),
     roleId: z.string().optional(),
     message: z.string().optional(),
-    buttonText: z.string().default('Verify'),
+    buttonText: z.string().default('Verificar'),
     autoVerify: AutoVerifyConfigSchema
   })
   .optional();
@@ -223,7 +223,7 @@ export function validateGuildConfigOrThrow(rawConfig, context = {}) {
   throw createError(
     'Invalid guild configuration payload',
     ErrorTypes.VALIDATION,
-    'Configuration payload is invalid. Please review provided values and try again.',
+    'La configuración no es válida. Revisa los valores.',
     {
       ...context,
       errorCode: 'VALIDATION_FAILED',

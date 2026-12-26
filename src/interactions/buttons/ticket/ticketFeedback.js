@@ -6,11 +6,11 @@ import { logTicketFeedback } from '../../../utils/ticket/ticketLogging.js';
 import { InteractionHelper } from '../../../utils/interactionHelper.js';
 
 const STAR_LABELS = {
-    '1': '⭐ 1 — Poor',
-    '2': '⭐ 2 — Below Average',
-    '3': '⭐ 3 — Average',
-    '4': '⭐ 4 — Good',
-    '5': '⭐ 5 — Excellent',
+    '1': '⭐ 1 — Mala',
+    '2': '⭐ 2 — Regular',
+    '3': '⭐ 3 — Normal',
+    '4': '⭐ 4 — Buena',
+    '5': '⭐ 5 — Excelente',
 };
 
 const feedbackHandler = {
@@ -24,8 +24,8 @@ const feedbackHandler = {
             await InteractionHelper.safeReply(interaction, {
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Invalid Feedback Link')
-                        .setDescription('This feedback link appears to be malformed.')
+                        .setTitle('⚠️ Enlace no válido')
+                        .setDescription('Este enlace de valoración está mal formado.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -51,8 +51,8 @@ const feedbackHandler = {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Ticket Not Found')
-                        .setDescription('Could not find the ticket associated with this survey.')
+                        .setTitle('⚠️ Ticket no encontrado')
+                        .setDescription('No se encontró el ticket de esta encuesta.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -64,8 +64,8 @@ const feedbackHandler = {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('❌ Not Allowed')
-                        .setDescription('Only the ticket creator can submit feedback for this ticket.')
+                        .setTitle('❌ No permitido')
+                        .setDescription('Solo quien creó el ticket puede valorarlo.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -77,8 +77,9 @@ const feedbackHandler = {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('✅ Already Submitted')
-                        .setDescription(`You already rated this ticket **${STAR_LABELS[String(ticketData.feedback.rating)]}**.\nThank you for your feedback!`)
+                        .setTitle('✅ Ya enviada')
+                        .setDescription(`Ya valoraste este ticket con **${STAR_LABELS[String(ticketData.feedback.rating)]}**.
+¡Gracias!`)
                         .setColor(getColor('success')),
                 ],
                 components: [],
@@ -87,7 +88,7 @@ const feedbackHandler = {
         }
 
         const rating = parseInt(ratingStr, 10);
-        const ratingLabel = STAR_LABELS[String(rating)] ?? `${rating} stars`;
+        const ratingLabel = STAR_LABELS[String(rating)] ?? `${rating} estrellas`;
 
         try {
             ticketData.feedback = {
@@ -115,10 +116,12 @@ const feedbackHandler = {
         await InteractionHelper.safeEditReply(interaction, {
             embeds: [
                 new EmbedBuilder()
-                    .setTitle('✅ Thanks for your feedback!')
-                    .setDescription(`You rated your support experience **${ratingLabel}**.\n\nYour feedback has been recorded and helps us improve!`)
+                    .setTitle('✅ ¡Gracias por tu valoración!')
+                    .setDescription(`Valoraste el soporte con **${ratingLabel}**.
+
+¡Tu opinión nos ayuda a mejorar!`)
                     .setColor(getColor('success'))
-                    .setFooter({ text: 'Thank you for using our support system.' })
+                    .setFooter({ text: 'Gracias por usar nuestro soporte.' })
                     .setTimestamp(),
             ],
             components: [],
@@ -143,8 +146,8 @@ const commentHandler = {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Invalid Feedback Link')
-                        .setDescription('This feedback action appears to be malformed.')
+                        .setTitle('⚠️ Enlace no válido')
+                        .setDescription('Esta acción de valoración está mal formada.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -154,13 +157,13 @@ const commentHandler = {
 
         const modal = new ModalBuilder()
             .setCustomId(`ticket_feedback_comment_modal:${guildId}:${channelId}`)
-            .setTitle('Add Ticket Feedback');
+            .setTitle('Añadir comentario');
 
         const commentInput = new TextInputBuilder()
             .setCustomId('feedback_comment')
-            .setLabel('Your feedback')
+            .setLabel('Tu opinión')
             .setStyle(TextInputStyle.Paragraph)
-            .setPlaceholder('Share what went well or how we can improve...')
+            .setPlaceholder('Cuéntanos qué fue bien o qué mejorar...')
             .setRequired(true)
             .setMaxLength(1000);
 
@@ -177,8 +180,8 @@ const declineHandler = {
         await interaction.update({
             embeds: [
                 new EmbedBuilder()
-                    .setTitle('👋 No problem!')
-                    .setDescription('You can always reach out again if you need further support.')
+                    .setTitle('👋 ¡No pasa nada!')
+                    .setDescription('Puedes volver a escribirnos cuando necesites ayuda.')
                     .setColor(getColor('default')),
             ],
             components: [],

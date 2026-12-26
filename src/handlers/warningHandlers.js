@@ -12,17 +12,17 @@ const warningDeleteSpecificHandler = {
       const [, targetUserId, originalModeratorId] = interaction.customId.split(':');
       
       if (interaction.user.id !== originalModeratorId) {
-        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Only the moderator who viewed these warnings can delete them.' });
+        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Solo quien consultó las advertencias puede borrarlas.' });
       }
 
       const modal = new ModalBuilder()
         .setCustomId(`warning_delete_modal:${targetUserId}:${interaction.user.id}`)
-        .setTitle('Delete Warning');
+        .setTitle('Borrar advertencia');
 
       const warningNumberInput = new TextInputBuilder()
         .setCustomId('warning_number')
-        .setLabel('Warning Number (#1, #2, etc.)')
-        .setPlaceholder('Enter the warning number to delete')
+        .setLabel('Número de advertencia (#1, #2, etc.)')
+        .setPlaceholder('Número de la advertencia a borrar')
         .setRequired(true)
         .setStyle(TextInputStyle.Short)
         .setMaxLength(10);
@@ -33,7 +33,7 @@ const warningDeleteSpecificHandler = {
       await interaction.showModal(modal);
     } catch (error) {
       logger.error('Warning delete specific button error:', error);
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to open delete warning modal.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo abrir el formulario.' });
     }
   }
 };
@@ -45,20 +45,20 @@ const warningClearAllHandler = {
       const [, targetUserId, originalModeratorId] = interaction.customId.split(':');
       
       if (interaction.user.id !== originalModeratorId) {
-        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Only the moderator who viewed these warnings can clear them.' });
+        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Solo quien consultó las advertencias puede borrarlas.' });
       }
 
       const targetUser = await client.users.fetch(targetUserId).catch(() => null);
-      const targetName = targetUser ? targetUser.username : 'this user';
+      const targetName = targetUser ? targetUser.username : 'este usuario';
 
       const clearModal = new ModalBuilder()
         .setCustomId(`warning_clear_confirm_modal:${targetUserId}:${interaction.user.id}`)
-        .setTitle('Clear All Warnings')
+        .setTitle('Borrar todas las advertencias')
         .addComponents(
           new ActionRowBuilder().addComponents(
             new TextInputBuilder()
               .setCustomId('delete_confirmation')
-              .setLabel(`Type "DELETE" to clear all warnings`)
+              .setLabel(`Escribe "DELETE" para borrar todo`)
               .setStyle(TextInputStyle.Short)
               .setPlaceholder('DELETE')
               .setMaxLength(6)
@@ -70,7 +70,7 @@ const warningClearAllHandler = {
       await interaction.showModal(clearModal);
     } catch (error) {
       logger.error('Warning clear all button error:', error);
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to open confirmation modal.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo abrir la confirmación.' });
     }
   }
 };
@@ -80,14 +80,14 @@ async function warningDeleteModalHandler(interaction, client) {
     const [, targetUserId, originalModeratorId] = interaction.customId.split(':');
     
     if (interaction.user.id !== originalModeratorId) {
-      return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Only the original moderator can delete warnings.' });
+      return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Solo el moderador original puede borrar advertencias.' });
     }
 
     const warningNumberInput = interaction.fields.getTextInputValue('warning_number');
     const warningNumber = parseInt(warningNumberInput.replace('#', '').trim(), 10);
 
     if (isNaN(warningNumber) || warningNumber < 1) {
-      return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Please enter a valid warning number (e.g., 1, 2, 3).' });
+      return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Escribe un número de advertencia válido (p. ej., 1, 2, 3).' });
     }
 
     const deferSuccess = await InteractionHelper.safeDefer(interaction);
@@ -97,14 +97,14 @@ async function warningDeleteModalHandler(interaction, client) {
     const warnings = await WarningService.getWarnings(guildId, targetUserId);
 
     if (warningNumber > warnings.length) {
-      return await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: `Warning #${warningNumber} does not exist. This user only has ${warnings.length} warning(s).` });
+      return await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: `La advertencia #${warningNumber} no existe. El usuario tiene ${warnings.length}.` });
     }
 
     const warningToDelete = warnings[warningNumber - 1];
     await WarningService.removeWarning(guildId, targetUserId, warningToDelete.id);
 
     const targetUser = await client.users.fetch(targetUserId).catch(() => null);
-    const targetName = targetUser ? targetUser.username : 'the user';
+    const targetName = targetUser ? targetUser.username : 'el usuario';
 
     logger.info(`[MODERATION] Warning deleted for ${targetUserId} in ${guildId} by ${interaction.user.id}`, {
       warningId: warningToDelete.id,
@@ -113,11 +113,13 @@ async function warningDeleteModalHandler(interaction, client) {
     });
 
     await interaction.editReply({
-      embeds: [successEmbed('✅ Warning Deleted', `Warning #${warningNumber} for **${targetName}** has been deleted.\n\n**Reason was:** ${warningToDelete.reason.substring(0, 100)}`)]
+      embeds: [successEmbed('✅ Advertencia borrada', `Se borró la advertencia #${warningNumber} de **${targetName}**.
+
+**El motivo era:** ${warningToDelete.reason.substring(0, 100)}`)]
     });
   } catch (error) {
     logger.error('Warning delete modal handler error:', error);
-    await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to delete warning.' });
+    await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo borrar la advertencia.' });
   }
 }
 
@@ -126,13 +128,13 @@ async function warningClearConfirmModalHandler(interaction, client) {
     const [, targetUserId, originalModeratorId] = interaction.customId.split(':');
     
     if (interaction.user.id !== originalModeratorId) {
-      return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Only the original moderator can clear warnings.' });
+      return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Solo el moderador original puede borrar las advertencias.' });
     }
 
     const confirmation = interaction.fields.getTextInputValue('delete_confirmation').trim();
 
     if (confirmation !== 'DELETE') {
-      return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'You must type "DELETE" exactly to confirm clearing all warnings.' });
+      return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Debes escribir exactamente "DELETE" para confirmar.' });
     }
 
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
@@ -141,19 +143,19 @@ async function warningClearConfirmModalHandler(interaction, client) {
     const { count } = await WarningService.clearWarnings(guildId, targetUserId);
 
     const targetUser = await client.users.fetch(targetUserId).catch(() => null);
-    const targetName = targetUser ? targetUser.username : 'the user';
+    const targetName = targetUser ? targetUser.username : 'el usuario';
 
     logger.info(`[MODERATION] All warnings cleared for ${targetUserId} in ${guildId} by ${interaction.user.id}`);
 
     await interaction.editReply({
-      embeds: [successEmbed('✅ Warnings Cleared', `All warnings for **${targetName}** have been cleared. **${count}** warning(s) removed.`)]
+      embeds: [successEmbed('✅ Advertencias borradas', `Se borraron las advertencias de **${targetName}**. Eliminadas: **${count}**.`)]
     });
   } catch (error) {
     logger.error('Warning clear confirm modal handler error:', error);
     if (!interaction.replied && !interaction.deferred) {
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to clear warnings.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudieron borrar las advertencias.' });
     } else {
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to clear warnings.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudieron borrar las advertencias.' });
     }
   }
 }

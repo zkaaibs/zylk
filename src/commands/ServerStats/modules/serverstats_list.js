@@ -17,7 +17,7 @@ export async function handleList(interaction, client) {
     }
 
     if (!interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) {
-        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need **Manage Channels** permission to view counters.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Gestionar canales** para ver los contadores.' }).catch(logger.error);
         return;
     }
 
@@ -45,25 +45,25 @@ export async function handleList(interaction, client) {
 
         if (validCounters.length === 0) {
             const embed = createEmbed({
-                title: "Server Counters",
-                description: "No counters have been set up for this server yet.\n\nUse `/serverstats create` to set up your first counter!",
+                title: "Contadores del servidor",
+                description: "Aún no hay contadores en este servidor.\n\nUsa `/serverstats create` para crear el primero.",
                 color: getColor('warning')
             });
 
             embed.addFields({
-                name: "**Available Counter Types**",
-                value: "**Members + Bots** - Total server members\n **Members Only** - Human members only\n **Bots Only** - Bot members only",
+                name: "**Tipos de contador disponibles**",
+                value: "**Miembros + bots** - Total de miembros\n **Solo miembros** - Solo personas\n **Solo bots** - Solo bots",
                 inline: false
             });
 
             embed.addFields({
-                name: "**Usage Examples**",
+                name: "**Ejemplos de uso**",
                 value: "`/serverstats create type:members channel_type:voice category:Stats`\n`/serverstats create type:bots channel_type:text category:Server Info`\n`/serverstats list`",
                 inline: false
             });
 
             embed.setFooter({ 
-                text: "Counter System • Automatic updates every 15 minutes" 
+                text: "Contadores • Actualización automática cada 15 minutos" 
             });
 
             await InteractionHelper.safeEditReply(interaction, { embeds: [embed] }).catch(logger.error);
@@ -71,8 +71,8 @@ export async function handleList(interaction, client) {
         }
 
         const embed = createEmbed({
-            title: `Server Counters (${validCounters.length})`,
-            description: "Here are all the active counters for this server.\n\nCounters automatically update every 15 minutes.",
+            title: `Contadores del servidor (${validCounters.length})`,
+            description: "Estos son los contadores activos del servidor.\n\nSe actualizan solos cada 15 minutos.",
             color: getColor('info')
         });
 
@@ -87,32 +87,39 @@ export async function handleList(interaction, client) {
             }
 
             const currentCount = getCurrentCount(stats, counter.type);
-            const status = channel.name.includes(':') ? '✅ Active' : '⚠️ Not Updated';
+            const status = channel.name.includes(':') ? '✅ Activo' : '⚠️ Sin actualizar';
             
             embed.addFields({
-                name: `${getCounterTypeEmoji(counter.type)} Counter #${i + 1} - ${channel.name}`,
-                value: `**ID:** \`${counter.id}\`\n**Type:** ${getCounterTypeDisplay(counter.type)}\n**Channel:** ${channel}\n**Current Count:** ${currentCount}\n**Status:** ${status}\n**Created:** ${new Date(counter.createdAt).toLocaleDateString()}`,
+                name: `${getCounterTypeEmoji(counter.type)} Contador #${i + 1} - ${channel.name}`,
+                value: `**ID:** \`${counter.id}\`
+**Tipo:** ${getCounterTypeDisplay(counter.type)}
+**Canal:** ${channel}
+**Recuento actual:** ${currentCount}
+**Estado:** ${status}
+**Creado:** ${new Date(counter.createdAt).toLocaleDateString()}`,
                 inline: false
             });
         }
 
         embed.addFields({
             name: "**Statistics**",
-            value: `**Total Counters:** ${validCounters.length}\n**Active Counters:** ${validCounters.filter(c => {
+            value: `**Contadores totales:** ${validCounters.length}
+**Contadores activos:** ${validCounters.filter(c => {
                 const channel = guild.channels.cache.get(c.channelId);
                 return channel && channel.name.includes(':');
-            }).length}\n**Next Update:** <t:${Math.floor(Date.now() / 1000) + 900}:R>`,
+            }).length}
+**Próxima actualización:** <t:${Math.floor(Date.now() / 1000) + 900}:R>`,
             inline: false
         });
 
         embed.addFields({
-            name: "**Management Commands**",
-            value: "`/serverstats create` - Create new counter\n`/serverstats update` - Update existing counter\n`/serverstats delete` - Delete counter",
+            name: "**Comandos de gestión**",
+            value: "`/serverstats create` - Crear contador\n`/serverstats update` - Actualizar contador\n`/serverstats delete` - Eliminar contador",
             inline: false
         });
 
         embed.setFooter({ 
-            text: "Counter System • Automatic updates every 15 minutes" 
+            text: "Contadores • Actualización automática cada 15 minutos" 
         });
         embed.setTimestamp();
 
@@ -120,7 +127,7 @@ export async function handleList(interaction, client) {
 
     } catch (error) {
         logger.error("Error displaying counters:", error);
-        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'An error occurred while fetching counters. Please try again.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Se produjo un error al obtener los contadores. Inténtalo de nuevo.' }).catch(logger.error);
     }
 }
 

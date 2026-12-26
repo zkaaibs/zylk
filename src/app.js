@@ -124,7 +124,7 @@ class TitanBot extends Client {
         res.header('Access-Control-Allow-Origin', origin || '*');
       }
       res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.header('Access-Control-Allow-Headers', 'Demasiadas solicitudes');
       
       if (req.method === 'OPTIONS') {
         return res.sendStatus(200);
@@ -204,7 +204,7 @@ class TitanBot extends Client {
 
     app.get('/', (req, res) => {
       res.status(200).json({ 
-        message: 'TitanBot System Online',
+        message: 'Sistema TitanBot en línea',
         version: pkg.version,
         timestamp: new Date().toISOString()
       });

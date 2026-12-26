@@ -181,8 +181,9 @@ export class ResponseCoordinator {
   async respondUsage(usageLine) {
     const embed = buildUserErrorEmbed(
       'validation',
-      `Usage\n\`${usageLine}\``,
-      { titleOverride: 'Wrong Usage' }
+      `Uso
+\`${usageLine}\``,
+      { titleOverride: 'Uso incorrecto' }
     );
 
     const result = await this.respond({ embeds: [embed] });

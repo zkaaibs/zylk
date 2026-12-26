@@ -7,11 +7,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('rank')
-    .setDescription("Check your or another user's rank and level")
+    .setDescription("Consulta tu nivel y puesto o el de otro usuario")
     .addUserOption((option) =>
       option
         .setName('user')
-        .setDescription('The user to check the rank of')
+        .setDescription('El usuario cuyo puesto quieres ver')
         .setRequired(false)
     )
     .setDMPermission(false),
@@ -26,7 +26,7 @@ export default {
         embeds: [
           new EmbedBuilder()
             .setColor('#f1c40f')
-            .setDescription('The leveling system is currently disabled on this server.')
+            .setDescription('El sistema de niveles está desactivado en este servidor.')
         ],
         flags: MessageFlags.Ephemeral
       });
@@ -40,9 +40,9 @@ export default {
 
     if (!member) {
       throw new TitanBotError(
-        `User ${targetUser.id} not found in guild`,
+        `No se encontró al usuario ${targetUser.id} en el servidor`,
         ErrorTypes.USER_INPUT,
-        'Could not find the specified user in this server.'
+        'No se encontró a ese usuario en este servidor.'
       );
     }
 
@@ -59,11 +59,11 @@ export default {
     const progressBar = createProgressBar(progress, 20);
 
     const embed = new EmbedBuilder()
-      .setTitle(`${member.displayName}'s Rank`)
+      .setTitle(`Puesto de ${member.displayName}`)
       .setThumbnail(member.displayAvatarURL({ dynamic: true }))
       .addFields(
         {
-          name: 'Level',
+          name: 'Nivel',
           value: safeUserData.level.toString(),
           inline: true
         },
@@ -73,12 +73,12 @@ export default {
           inline: true
         },
         {
-          name: 'Total XP',
+          name: 'XP total',
           value: safeUserData.totalXp.toString(),
           inline: true
         },
         {
-          name: `Progress to Level ${safeUserData.level + 1}`,
+          name: `Progreso al nivel ${safeUserData.level + 1}`,
           value: `${progressBar} ${progress}%`
         }
       )

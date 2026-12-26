@@ -13,7 +13,7 @@ const SUCCESS_CHANCE = 0.7;
 export default {
     data: new SlashCommandBuilder()
         .setName('beg')
-        .setDescription('Beg for a small amount of money'),
+        .setDescription('Pide una pequeña cantidad de dinero'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
         const deferred = await InteractionHelper.safeDefer(interaction);
@@ -26,9 +26,9 @@ export default {
             
             if (!userData) {
                 throw createError(
-                    "Failed to load economy data",
+                    "No se pudieron cargar los datos de economía",
                     ErrorTypes.DATABASE,
-                    "Failed to load your economy data. Please try again later.",
+                    "No se pudieron cargar tus datos de economía. Inténtalo más tarde.",
                     { userId, guildId }
                 );
             }
@@ -41,12 +41,12 @@ export default {
                 const seconds = Math.floor((remainingTime % 60000) / 1000);
 
                 let timeMessage =
-                    minutes > 0 ? `${minutes} minute(s)` : `${seconds} second(s)`;
+                    minutes > 0 ? `${minutes} minuto(s)` : `${seconds} segundo(s)`;
 
                 throw createError(
                     "Beg cooldown active",
                     ErrorTypes.RATE_LIMIT,
-                    `You are tired from begging! Try again in **${timeMessage}**.`,
+                    `Estás cansado de pedir. Vuelve a intentarlo en **${timeMessage}**.`,
                     { remainingTime, minutes, seconds, cooldownType: 'beg' }
                 );
             }
@@ -63,28 +63,28 @@ export default {
                 newCash += amountWon;
 
                 const successMessages = [
-                    `A kind stranger drops **$${amountWon.toLocaleString()}** into your cup.`,
-                    `You spotted an unattended wallet! You grab **$${amountWon.toLocaleString()}** and run.`,
-                    `Someone took pity on you and gave you **$${amountWon.toLocaleString()}**!`,
-                    `You found **$${amountWon.toLocaleString()}** under a park bench.`,
+                    `Un desconocido amable deja **$${amountWon.toLocaleString()}** en tu vaso.`,
+                    `¡Viste una cartera abandonada! Coges **$${amountWon.toLocaleString()}** y sales corriendo.`,
+                    `¡Alguien se apiadó de ti y te dio **$${amountWon.toLocaleString()}**!`,
+                    `Encontraste **$${amountWon.toLocaleString()}** bajo un banco del parque.`,
                 ];
 
                 replyEmbed = successEmbed(
-                    'Begging Successful',
+                    'Limosna conseguida',
                     successMessages[
                         Math.floor(Math.random() * successMessages.length)
                     ]
                 );
             } else {
                 const failMessages = [
-                    "The police chased you off. You got nothing.",
-                    "Someone yelled, 'Get a job!' and walked past.",
-                    "A squirrel stole the single coin you had.",
-                    "You tried to beg, but you were too embarrassed and gave up.",
+                    "La policía te echó. No conseguiste nada.",
+                    "Alguien gritó «¡Búscate un trabajo!» y siguió de largo.",
+                    "Una ardilla te robó la única moneda que tenías.",
+                    "Intentaste pedir, pero te dio vergüenza y desististe.",
                 ];
 
                 replyEmbed = warningEmbed(
-                    'Insufficient Funds',
+                    'Fondos insuficientes',
                     failMessages[Math.floor(Math.random() * failMessages.length)]
                 );
             }

@@ -24,39 +24,84 @@ const ACTION_TO_EVENT_TYPE = {
   'Case Updated': EVENT_TYPES.MODERATION_CONFIG,
 };
 
+// Stored `action` values stay in English (they are used as keys); these are display-only.
+const ACTION_LABELS = {
+  'Member Banned': 'Miembro baneado',
+  'Member Kicked': 'Miembro expulsado',
+  'Member Timed Out': 'Miembro aislado',
+  'Member Untimeouted': 'Aislamiento retirado',
+  'Member Unbanned': 'Miembro desbaneado',
+  'User Warned': 'Usuario advertido',
+  'Warnings Viewed': 'Advertencias consultadas',
+  'Messages Purged': 'Mensajes purgados',
+  'Channel Locked': 'Canal bloqueado',
+  'Channel Unlocked': 'Canal desbloqueado',
+  'DM Sent': 'MD enviado',
+  'Bot Message Sent': 'Mensaje del bot enviado',
+  'Log Channel Activated': 'Canal de registros activado',
+  'Log Filter Updated': 'Filtro de registros actualizado',
+  'Case Created': 'Caso creado',
+  'Case Updated': 'Caso actualizado',
+};
+
+const META_LABELS = {
+  anonymous: 'Anónimo',
+  category: 'Categoría',
+  channelId: 'ID del canal',
+  deleteDays: 'Días de mensajes borrados',
+  durationMs: 'Duración (ms)',
+  massBan: 'Baneo masivo',
+  massKick: 'Expulsión masiva',
+  messageCount: 'Mensajes',
+  messageId: 'ID del mensaje',
+  messageLength: 'Longitud del mensaje',
+  permanent: 'Permanente',
+  requestedAmount: 'Cantidad solicitada',
+  totalWarnings: 'Advertencias totales',
+  totalWarns: 'Advertencias totales',
+  warningId: 'ID de la advertencia',
+  warningNumber: 'Advertencia número',
+};
+
+export function getActionLabel(action) {
+  return ACTION_LABELS[action] ?? action;
+}
+
 function buildModerationLogData(event) {
   const targetIdMatch = event.target?.match(/\((\d+)\)/);
   const targetId = targetIdMatch?.[1];
   const executorIdMatch = event.executor?.match(/\((\d+)\)/);
-  const executorTag = event.executor?.split(' (')[0] || 'Moderator';
+  const executorTag = event.executor?.split(' (')[0] || 'Moderador';
 
   const lines = [];
   if (event.target) {
-    lines.push(formatLogLine('User', event.target));
+    lines.push(formatLogLine('Usuario', event.target));
   }
   if (event.reason) {
     const reason = event.reason.length > 900
       ? `${event.reason.substring(0, 897)}...`
       : event.reason;
-    lines.push(formatLogLine('Reason', reason));
+    lines.push(formatLogLine('Motivo', reason));
   }
   if (event.duration) {
-    lines.push(formatLogLine('Duration', event.duration));
+    lines.push(formatLogLine('Duración', event.duration));
   }
   if (event.caseId) {
-    lines.push(formatLogLine('Case', `\`${event.caseId}\``));
+    lines.push(formatLogLine('Caso', `\`${event.caseId}\``));
   }
 
   const meta = [];
   if (event.metadata) {
     Object.entries(event.metadata).forEach(([key, value]) => {
       if (value !== undefined && value !== null && key !== 'userId' && key !== 'moderatorId') {
-        meta.push([key.charAt(0).toUpperCase() + key.slice(1), String(value)]);
+        const text = typeof value === 'boolean' ? (value ? 'Sí' : 'No') : String(value);
+        meta.push([META_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1), text]);
       }
     });
   }
 
-  const title = event.caseId ? `${event.action} · Case #${event.caseId}` : event.action;
+  const label = getActionLabel(event.action);
+  const title = event.caseId ? `${label} · Caso #${event.caseId}` : label;
 
   return {
     title,
