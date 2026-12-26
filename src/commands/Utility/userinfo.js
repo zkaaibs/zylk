@@ -5,11 +5,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
     .setName("userinfo")
-    .setDescription("Get detailed information about a user")
+    .setDescription("Información detallada de un usuario")
     .addUserOption((option) =>
       option
         .setName("target")
-        .setDescription("The user to inspect (defaults to you)"),
+        .setDescription("El usuario a consultar (por defecto, tú)"),
     ),
 
   async execute(interaction) {
@@ -29,11 +29,11 @@ export default {
     const createdTimestamp = Math.floor(user.createdAt.getTime() / 1000);
     const joinedTimestamp = member?.joinedAt ? Math.floor(member.joinedAt.getTime() / 1000) : null;
 
-    const embed = createEmbed({ title: `User Info: ${user.username}` })
+    const embed = createEmbed({ title: `Información de ${user.username}` })
       .setThumbnail(user.displayAvatarURL({ size: 256 }))
       .addFields(
         { name: "ID", value: user.id, inline: true },
-        { name: "Bot", value: user.bot ? "Yes" : "No", inline: true },
+        { name: "Bot", value: user.bot ? "Sí" : "No", inline: true },
         {
           name: "Roles",
           value:
@@ -42,22 +42,22 @@ export default {
                   .map((r) => r.name)
                   .slice(0, 5)
                   .join(",")
-              : "None",
+              : "Ninguno",
           inline: true,
         },
         {
-          name: "Account Created",
+          name: "Cuenta creada",
           value: `<t:${createdTimestamp}:R>`,
           inline: false,
         },
         {
-          name: "Joined Server",
-          value: joinedTimestamp ? `<t:${joinedTimestamp}:R>` : "Not in server",
+          name: "Se unió al servidor",
+          value: joinedTimestamp ? `<t:${joinedTimestamp}:R>` : "No está en el servidor",
           inline: false,
         },
         {
-          name: "Highest Role",
-          value: member?.roles?.highest?.name || "None",
+          name: "Rol más alto",
+          value: member?.roles?.highest?.name || "Ninguno",
           inline: true,
         },
       );

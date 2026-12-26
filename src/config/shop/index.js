@@ -4,7 +4,7 @@ import { botConfig } from '../bot.js';
 const { currency } = botConfig.economy;
 
 export const shopConfig = {
-    name: 'TitanBot Shop',
+    name: 'Tienda TitanBot',
     currency: currency.name,
     currencyName: currency.name,
     currencyNamePlural: currency.namePlural || `${currency.name}s`,
@@ -13,29 +13,29 @@ export const shopConfig = {
     categories: [
         {
             id: 'consumables',
-            name: 'Consumables',
-            description: 'One-time use items that provide temporary benefits',
+            name: 'Consumibles',
+            description: 'Artículos de un solo uso con ventajas temporales',
             icon: '🍯',
             itemTypes: ['consumable']
         },
         {
             id: 'upgrades',
-            name: 'Upgrades',
-            description: 'Permanent upgrades that enhance your abilities',
+            name: 'Mejoras',
+            description: 'Mejoras permanentes para tus habilidades',
             icon: '⚡',
             itemTypes: ['upgrade']
         },
         {
             id: 'tools',
             name: 'Tools',
-            description: 'Equipment that helps you gather resources more efficiently',
+            description: 'Equipo para recoger recursos con más eficiencia',
             icon: '⛏️',
             itemTypes: ['tool']
         },
         {
             id: 'roles',
             name: 'Roles',
-            description: 'Special roles with unique perks',
+            description: 'Roles especiales con ventajas únicas',
             icon: '🎭',
             itemTypes: ['role']
         }
@@ -97,7 +97,7 @@ mythic: '#E74C3C'
             enabled: true,
 interval: 86400000,
 announcementChannel: null,
-            message: '🛒 **Shop Restocked!** New items are now available!'
+            message: '🛒 **¡Tienda repuesta!** ¡Hay artículos nuevos!'
         },
         
         sales: {
@@ -106,7 +106,7 @@ announcementChannel: null,
                 {
 day: 0,
 discount: 0.2,
-                    message: '🔥 **Weekend Sale!** 20% off all items!'
+                    message: '🔥 **¡Oferta de fin de semana!** ¡20 % en todo!'
                 },
             ]
         }
@@ -155,8 +155,8 @@ export function getCategoryForItem(itemType) {
         cat.itemTypes.includes(itemType)
     ) || {
         id: 'other',
-        name: 'Other',
-        description: 'Miscellaneous items',
+        name: 'Otros',
+        description: 'Artículos varios',
         icon: '📦'
     };
 }

@@ -41,25 +41,25 @@ export const helpBugReportButton = {
     name: BUG_REPORT_BUTTON_ID,
     async execute(interaction, client) {
         const githubButton = new ButtonBuilder()
-            .setLabel('🐛 Report Bug on GitHub')
+            .setLabel('🐛 Reportar error en GitHub')
             .setStyle(ButtonStyle.Link)
             .setURL('https://github.com/codebymitch/TitanBot/issues');
 
         const bugRow = new ActionRowBuilder().addComponents(githubButton);
 
         const bugReportEmbed = createEmbed({
-            title: '🐛 Bug Report',
-            description: 'Found a bug? Please report it on our GitHub Issues page!\n\n' +
-                '**When reporting a bug, please include:**\n' +
-                '• 📝 Detailed description of the issue\n' +
-                '• 📋 Steps to reproduce the problem\n' +
-                '• 📸 Screenshots if applicable\n' +
-                '• 💻 Your bot version and environment\n\n' +
-                'This helps us fix issues faster and more effectively!',
+            title: '🐛 Reporte de error',
+            description: '¿Encontraste un error? ¡Repórtalo en nuestra página de GitHub Issues!\n\n' +
+                '**Incluye en el reporte:**\n' +
+                '• 📝 Descripción detallada del problema\n' +
+                '• 📋 Pasos para reproducirlo\n' +
+                '• 📸 Capturas si las tienes\n' +
+                '• 💻 Versión del bot y entorno\n\n' +
+                '¡Así podemos corregirlo antes!',
             color: 'error'
         });
         bugReportEmbed.setFooter({
-            text: 'TitanBot Bug Reporting System',
+            text: 'Sistema de reporte de errores de TitanBot',
             iconURL: client.user.displayAvatarURL()
         });
         bugReportEmbed.setTimestamp();
@@ -77,7 +77,7 @@ function getPaginationInfo(components) {
         for (const component of row.components || []) {
             if (component.customId === `${PAGINATION_PREFIX}_page`) {
                 const label = component.label || '';
-                const match = label.match(/Page\s+(\d+)\s+of\s+(\d+)/i);
+                const match = label.match(/(?:Page|Página)\s+(\d+)\s+(?:of|de)\s+(\d+)/i);
                 if (match) {
                     return {
                         currentPage: Number(match[1]),

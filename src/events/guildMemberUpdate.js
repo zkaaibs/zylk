@@ -16,12 +16,12 @@ export default {
           guildId: newMember.guild.id,
           eventType: EVENT_TYPES.MEMBER_NAME_CHANGE,
           data: {
-            title: 'Nickname changed',
+            title: 'Apodo cambiado',
             lines: [
-              `**User:** ${newMember.user.toString()} (${newMember.user.tag})`,
+              `**Usuario:** ${newMember.user.toString()} (${newMember.user.tag})`,
               `**ID:** \`${newMember.user.id}\``,
-              `**Before:** ${oldMember.nickname || '*(no nickname)*'}`,
-              `**After:** ${newMember.nickname || '*(no nickname)*'}`,
+              `**Antes:** ${oldMember.nickname || '*(sin apodo)*'}`,
+              `**Después:** ${newMember.nickname || '*(sin apodo)*'}`,
             ],
             thumbnail: newMember.user.displayAvatarURL({ dynamic: true }),
             userId: newMember.user.id,

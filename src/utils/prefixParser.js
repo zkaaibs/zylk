@@ -170,22 +170,22 @@ export function mapArgumentsToOptions(args, commandData) {
       ? subcommands.map((s) => s.name).join(',') || 'none'
       : subcommandGroup?.options?.map((g) => g.name).join(',') || 'none';
     missing.push({
-      name: subcommandGroup ? 'subcommand group' : 'subcommand',
-      description: `Available: ${availableSubcommands}`,
+      name: subcommandGroup ? 'grupo de subcomandos' : 'subcomando',
+      description: `Disponibles: ${availableSubcommands}`,
       type: 1,
     });
   } else if (hasSubcommands && args.length > 0 && !subcommandName) {
     missing.push({
-      name: 'subcommand',
-      description: `Available: ${subcommands.map((s) => s.name).join(', ')}`,
+      name: 'subcomando',
+      description: `Disponibles: ${subcommands.map((s) => s.name).join(', ')}`,
       type: 1,
     });
   } else if (subcommandGroup && subcommandGroupName && !subcommandName) {
     const group = subcommandGroup.options?.find((g) => g.name === subcommandGroupName);
     const availableSubcommands = group?.options?.map((s) => s.name).join(',') || 'none';
     missing.push({
-      name: 'subcommand',
-      description: `Available: ${availableSubcommands}`,
+      name: 'subcomando',
+      description: `Disponibles: ${availableSubcommands}`,
       type: 1,
     });
   }

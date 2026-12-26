@@ -8,22 +8,33 @@ export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
         .setName('wipedata')
-        .setDescription('Delete all your personal data from the bot (irreversible)'),
+        .setDescription('Borra todos tus datos del bot (irreversible)'),
 
     async execute(interaction, guildConfig, client) {
         const warningMessage = 
-            `⚠️ **THIS ACTION IS IRREVERSIBLE!** ⚠️\n\n` +
-            `This will permanently delete **ALL** your data from this server including:\n` +
-            `• 💰 Economy balance (wallet & bank)\n` +
-            `• 📊 Levels and XP\n` +
-            `• 🎒 Inventory items\n` +
-            `• 🛍️ Shop purchases\n` +
-            `• 🎂 Birthday information\n` +
-            `• 🔢 Counter data\n` +
-            `• 📋 All other personal data\n\n` +
-            `**This cannot be undone. Are you absolutely sure?**`;
+            `⚠️ **¡ESTA ACCIÓN ES IRREVERSIBLE!** ⚠️
 
-        const embed = warningEmbed('Wipe All Data', warningMessage);
+` +
+            `Se borrarán de forma permanente **TODOS** tus datos de este servidor, incluidos:
+` +
+            `• 💰 Saldo (cartera y banco)
+` +
+            `• 📊 Niveles y XP
+` +
+            `• 🎒 Inventario
+` +
+            `• 🛍️ Compras en la tienda
+` +
+            `• 🎂 Cumpleaños
+` +
+            `• 🔢 Datos de contadores
+` +
+            `• 📋 Cualquier otro dato personal
+
+` +
+            `**No se puede deshacer. ¿Seguro?**`;
+
+        const embed = warningEmbed('Borrar todos los datos', warningMessage);
 
         const confirmButtons = getConfirmationButtons('wipedata');
 

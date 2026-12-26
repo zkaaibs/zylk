@@ -26,11 +26,11 @@ export default {
               guildId: message.guild.id,
               eventType: EVENT_TYPES.REACTION_ROLE_DELETE,
               data: {
-                title: 'Reaction Role Removed',
+                title: 'Rol por reacción quitado',
                 lines: [
-                  formatLogLine('Channel', message.channel ? `${message.channel.name} ${message.channel.toString()}` : 'Unknown'),
-                  formatLogLine('Message ID', `\`${message.id}\``),
-                  formatLogLine('Cleanup', 'Database entry removed automatically'),
+                  formatLogLine('Canal', message.channel ? `${message.channel.name} ${message.channel.toString()}` : 'Desconocido'),
+                  formatLogLine('ID del mensaje', `\`${message.id}\``),
+                  formatLogLine('Limpieza', 'Entrada eliminada automáticamente'),
                 ],
                 quoted: true,
               }
@@ -46,10 +46,10 @@ export default {
       if (message.author?.bot) return;
 
       const metaLines = [
-        formatLogLine('Channel', message.channel ? `${message.channel.name} ${message.channel.toString()}` : 'Unknown'),
-        formatLogLine('Message ID', `\`${message.id}\``),
-        formatLogLine('Message author', message.author ? message.author.toString() : 'Unknown'),
-        formatLogLine('Message created', `<t:${Math.floor(message.createdTimestamp / 1000)}:R>`),
+        formatLogLine('Canal', message.channel ? `${message.channel.name} ${message.channel.toString()}` : 'Desconocido'),
+        formatLogLine('ID del mensaje', `\`${message.id}\``),
+        formatLogLine('Autor del mensaje', message.author ? message.author.toString() : 'Desconocido'),
+        formatLogLine('Mensaje creado', `<t:${Math.floor(message.createdTimestamp / 1000)}:R>`),
       ];
 
       let messageBody = null;
@@ -60,7 +60,7 @@ export default {
       }
 
       if (message.attachments.size > 0) {
-        metaLines.push(formatLogLine('Attachments', String(message.attachments.size)));
+        metaLines.push(formatLogLine('Archivos adjuntos', String(message.attachments.size)));
       }
 
       await logEvent({
@@ -68,10 +68,10 @@ export default {
         guildId: message.guild.id,
         eventType: EVENT_TYPES.MESSAGE_DELETE,
         data: {
-          title: 'Message deleted',
+          title: 'Mensaje eliminado',
           lines: metaLines,
           quoted: true,
-          section: messageBody ? { title: 'Message', body: messageBody || '*(empty message)*' } : null,
+          section: messageBody ? { title: 'Mensaje', body: messageBody || '*(mensaje vacío)*' } : null,
           userId: message.author?.id,
           channelId: message.channel.id,
         }

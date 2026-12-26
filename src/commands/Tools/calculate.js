@@ -19,12 +19,12 @@ export { calculationContexts };
 export default {
     data: new SlashCommandBuilder()
         .setName("calculate")
-        .setDescription("Evaluate a mathematical expression")
+        .setDescription("Calcula una expresión matemática")
         .addStringOption((option) =>
             option
                 .setName("expression")
                 .setDescription(
-                    "The mathematical expression to evaluate (e.g., 2+2*3, sin(45 deg), 16^0.5)",
+                    "La expresión a calcular (p. ej., 2+2*3, sin(45 deg), 16^0.5)",
                 )
                 .setRequired(true),
         ),
@@ -47,9 +47,9 @@ export default {
         ) {
             return await replyUserError(interaction, {
                 type: ErrorTypes.VALIDATION,
-                message: '**Contains unsupported characters.**\n\n' +
-                    '✅ Supported: Numbers, decimals, + - * / ^ %, sin cos tan sqrt abs log exp, pi e, ()\n' +
-                    '❌ Not supported: Brackets, curly braces, and other symbols'
+                message: '**Contiene caracteres no admitidos.**\n\n' +
+                    '✅ Admitido: números, decimales, + - * / ^ %, sin cos tan sqrt abs log exp, pi e, ()\n' +
+                    '❌ No admitido: corchetes, llaves y otros símbolos'
             });
         }
 
@@ -66,9 +66,9 @@ export default {
             if (pattern.test(expression)) {
                 return await replyUserError(interaction, {
                     type: ErrorTypes.VALIDATION,
-                    message: '**Contains blocked code patterns.**\n\n' +
-                        '🚫 **Blocked:** import, require, eval, Function, setTimeout, setInterval, process, fs, document, window, fetch, loops, async/await\n\n' +
-                        'Code-like syntax is not allowed in calculations.'
+                    message: '**Contiene patrones de código bloqueados.**\n\n' +
+                        '🚫 **Bloqueado:** import, require, eval, Function, setTimeout, setInterval, process, fs, document, window, fetch, bucles, async/await\n\n' +
+                        'No se permite sintaxis de código en los cálculos.'
                 });
             }
         }
@@ -92,7 +92,7 @@ export default {
             } else if (typeof result === "boolean") {
                 formattedResult = result ? "true" : "false";
             } else if (result === null || result === undefined) {
-                formattedResult = "No result";
+                formattedResult = "Sin resultado";
             } else if (
                 Array.isArray(result) ||
                 typeof result === "object"
@@ -138,15 +138,18 @@ export default {
                     .setStyle(ButtonStyle.Primary),
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_history`)
-                    .setLabel("History")
+                    .setLabel("Historial")
                     .setStyle(ButtonStyle.Secondary),
             );
 
             const embed = successEmbed(
-                "🧮 Calculation Result",
-                `**Expression:** \`${expression.replace(/`/g, "\`")}\`\n` +
-                    `**Result:** \`${formattedResult}\`\n\n` +
-                    `*Use the buttons below to perform operations with the result.*`,
+                "🧮 Resultado del cálculo",
+                `**Expresión:** \`${expression.replace(/`/g, "\`")}\`
+` +
+                    `**Resultado:** \`${formattedResult}\`
+
+` +
+                    `*Usa los botones para operar con el resultado.*`,
             );
 
             await InteractionHelper.safeEditReply(interaction, {
@@ -178,7 +181,7 @@ export default {
 
                         if (userHistory.length === 0) {
                             await i.followUp({
-                                content: "No calculation history found.",
+                                content: "No hay historial de cálculos.",
                                 flags: ["Ephemeral"],
                             });
                             return;
@@ -193,7 +196,9 @@ export default {
                             .join("\n\n");
 
                         await i.followUp({
-                            content: `📜 **Your Calculation History**\n\n${historyText}`,
+                            content: `📜 **Tu historial de cálculos**
+
+${historyText}`,
                             flags: ["Ephemeral"],
                         });
                         return;
@@ -238,7 +243,7 @@ export default {
                                             type: 4,
                                             customId: `operand:${contextKey}`,
                                             label: `Number to ${operator} with ${formattedResult}`,
-                                            placeholder: "Enter a number...",
+                                            placeholder: "Escribe un número...",
                                             style: 1,
                                             required: true,
                                             maxLength: 50,
@@ -251,7 +256,7 @@ export default {
                         logger.error("Failed to show modal:", modalError);
                         if (!i.replied && !i.deferred) {
                             await i.reply({
-                                content: "Failed to open calculator. Please try again.",
+                                content: "No se pudo abrir la calculadora. Inténtalo de nuevo.",
                                 flags: ["Ephemeral"],
                             }).catch(console.error);
                         }
@@ -262,7 +267,7 @@ export default {
                     logger.error("Button interaction error:", error);
                     if (!i.deferred && !i.replied) {
                         await i.followUp({
-                            content: "An error occurred while processing your request.",
+                            content: "Se produjo un error al procesar tu solicitud.",
                             flags: ["Ephemeral"],
                         }).catch(console.error);
                     }
@@ -277,7 +282,7 @@ export default {
                                 .setCustomId(
                                     `calc_${interaction.id}_expired`,
                                 )
-                                .setLabel("Calculator Expired")
+                                .setLabel("Calculadora caducada")
                                 .setStyle(ButtonStyle.Secondary)
                                 .setDisabled(true),
                         );
@@ -286,7 +291,7 @@ export default {
                         .editReply({
                             components: [disabledRow],
                             content:
-                                "⏱️ This calculator has expired. Use the command again to perform more calculations.",
+                                "⏱️ Esta calculadora ha caducado. Usa el comando de nuevo.",
                         })
                         .catch(console.error);
                 } else {
@@ -306,24 +311,24 @@ export default {
         } catch (error) {
             logger.error('Calculation error:', error);
 
-            let errorMessage = 'Failed to evaluate the expression.';
+            let errorMessage = 'No se pudo calcular la expresión.';
 
             if (error.message.includes('Unexpected type')) {
                 errorMessage +=
-                    'The expression contains an unsupported operation or function.';
+                    'La expresión contiene una operación o función no admitida.';
             } else if (error.message.includes('Undefined symbol')) {
                 errorMessage +=
-                    'The expression contains an undefined variable or function.';
+                    'La expresión contiene una variable o función sin definir.';
             } else if (error.message.includes('Brackets not balanced')) {
-                errorMessage += 'The expression has unbalanced brackets.';
+                errorMessage += 'La expresión tiene paréntesis sin cerrar.';
             } else if (
                 error.message.includes('Unexpected operator') ||
                 error.message.includes('Unexpected character')
             ) {
                 errorMessage +=
-                    'The expression contains an invalid operator or character.';
+                    'La expresión contiene un operador o carácter no válido.';
             } else {
-                errorMessage += 'Please check the syntax and try again.';
+                errorMessage += 'Revisa la sintaxis e inténtalo de nuevo.';
             }
 
             await replyUserError(interaction, {

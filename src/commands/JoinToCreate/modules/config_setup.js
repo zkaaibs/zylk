@@ -33,57 +33,57 @@ export default {
             throw new TitanBotError(
                 `Channel ${triggerChannel.id} is not a Join to Create trigger`,
                 ErrorTypes.VALIDATION,
-                `${triggerChannel} is not configured as a Join to Create trigger channel.`
+                `${triggerChannel} no está configurado como canal activador.`
             );
         }
 
         const embed = new EmbedBuilder()
-            .setTitle('Join to Create Configuration')
-            .setDescription(`Configure settings for ${triggerChannel}`)
+            .setTitle('Configuración de «Unirse para crear»')
+            .setDescription(`Configurar ajustes de ${triggerChannel}`)
             .setColor(getColor('info'))
             .addFields(
                 {
-                    name: 'Current Channel Name Template',
+                    name: 'Plantilla de nombre actual',
                     value: `\`${currentConfig.channelOptions?.[triggerChannel.id]?.nameTemplate || currentConfig.channelNameTemplate}\``,
                     inline: false
                 },
                 {
-                    name: 'Current User Limit',
-                    value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'No limit' : currentConfig.userLimit + ' users'}`,
+                    name: 'Límite actual',
+                    value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'Sin límite' : currentConfig.userLimit + ' usuarios'}`,
                     inline: true
                 },
                 {
-                    name: 'Current Bitrate',
+                    name: 'Bitrate actual',
                     value: `${(currentConfig.channelOptions?.[triggerChannel.id]?.bitrate || currentConfig.bitrate) / 1000} kbps`,
                     inline: true
                 }
             )
-            .setFooter({ text: 'Select an option to configure below' })
+            .setFooter({ text: 'Elige una opción para configurar' })
             .setTimestamp();
 
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId(`jointocreate_config_${triggerChannel.id}`)
-            .setPlaceholder('Select a configuration option')
+            .setPlaceholder('Elige una opción')
             .addOptions(
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('Change Channel Name Template')
-                    .setDescription('Modify the template for temporary channel names')
+                    .setLabel('Cambiar plantilla de nombre')
+                    .setDescription('Modifica la plantilla de los canales temporales')
                     .setValue('name_template'),
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('Change User Limit')
-                    .setDescription('Set maximum users per temporary channel')
+                    .setLabel('Cambiar límite de usuarios')
+                    .setDescription('Define el máximo de usuarios por canal')
                     .setValue('user_limit'),
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('Change Bitrate')
-                    .setDescription('Adjust audio quality for temporary channels')
+                    .setLabel('Cambiar bitrate')
+                    .setDescription('Ajusta la calidad de audio de los canales')
                     .setValue('bitrate'),
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('Remove This Trigger Channel')
-                    .setDescription('Remove this channel from the Join to Create system')
+                    .setLabel('Quitar este canal activador')
+                    .setDescription('Quita este canal de «Unirse para crear»')
                     .setValue('remove_trigger'),
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('View Current Settings')
-                    .setDescription('Show all current configuration details')
+                    .setLabel('Ver ajustes actuales')
+                    .setDescription('Muestra toda la configuración actual')
                     .setValue('view_settings')
             );
 
@@ -133,8 +133,8 @@ time: 60000
                 }
                 
                 const errorMessage = error instanceof TitanBotError 
-                    ? error.userMessage || 'An error occurred while processing your selection.'
-                    : 'An error occurred while processing your selection.';
+                    ? error.userMessage || 'Se produjo un error al procesar tu elección.'
+                    : 'Se produjo un error al procesar tu elección.';
                     
                 await replyUserError(selectInteraction, {
                     type: ErrorTypes.CONFIGURATION,
@@ -162,7 +162,7 @@ time: 60000
             throw new TitanBotError(
                 `Config setup failed: ${error.message}`,
                 ErrorTypes.UNKNOWN,
-                'Failed to configure Join to Create system.'
+                'No se pudo configurar «Unirse para crear».'
             );
         }
     }
@@ -170,22 +170,22 @@ time: 60000
 
 async function handleNameTemplateChange(interaction, triggerChannel, currentConfig, client) {
     const embed = new EmbedBuilder()
-        .setTitle('Channel Name Template Configuration')
-        .setDescription('Please enter the new channel name template.')
+        .setTitle('Configuración de la plantilla de nombre')
+        .setDescription('Escribe la nueva plantilla de nombre.')
         .addFields(
             {
-                name: 'Available Variables',
-                value: '• `{username}` - User\'s username\n• `{display_name}` - User\'s display name\n• `{user_tag}` - User\'s tag (User#1234)\n• `{guild_name}` - Server name',
+                name: 'Variables disponibles',
+                value: '• `{username}` - Nombre de usuario\n• `{display_name}` - Nombre visible\n• `{user_tag}` - Etiqueta (User#1234)\n• `{guild_name}` - Nombre del servidor',
                 inline: false
             },
             {
-                name: 'Current Template',
+                name: 'Plantilla actual',
                 value: `\`${currentConfig.channelOptions?.[triggerChannel.id]?.nameTemplate || currentConfig.channelNameTemplate}\``,
                 inline: false
             }
         )
         .setColor(getColor('info'))
-        .setFooter({ text: 'Type your new template in the chat below' });
+        .setFooter({ text: 'Escribe la nueva plantilla en el chat' });
 
     await interaction.followUp({ embeds: [embed], flags: MessageFlags.Ephemeral });
 
@@ -202,7 +202,7 @@ time: 600_000,
             if (!newTemplate || newTemplate.length > 100) {
                 await replyUserError(interaction, {
                     type: ErrorTypes.VALIDATION,
-                    message: 'Template must be between 1 and 100 characters.'
+                    message: 'La plantilla debe tener entre 1 y 100 caracteres.'
                 });
                 return;
             }
@@ -218,7 +218,7 @@ time: 600_000,
             });
 
             await interaction.followUp({
-                embeds: [successEmbed('Template Updated', `Channel name template changed to \`${newTemplate}\``)],
+                embeds: [successEmbed('Plantilla actualizada', `La plantilla de nombre ahora es \`${newTemplate}\``)],
                 flags: MessageFlags.Ephemeral,
             });
 
@@ -231,8 +231,8 @@ time: 600_000,
             }
             
             const errorMessage = error instanceof TitanBotError
-                ? error.userMessage || 'Could not update the channel name template.'
-                : 'Could not update the channel name template.';
+                ? error.userMessage || 'No se pudo actualizar la plantilla.'
+                : 'No se pudo actualizar la plantilla.';
                 
             await replyUserError(interaction, {
                 type: ErrorTypes.CONFIGURATION,
@@ -245,7 +245,7 @@ time: 600_000,
         if (reason === 'time') {
             replyUserError(interaction, {
                 type: ErrorTypes.RATE_LIMIT,
-                message: 'No response received. Template update cancelled.'
+                message: 'No hubo respuesta. Actualización cancelada.'
             }).catch(() => {});
         }
     });
@@ -253,17 +253,17 @@ time: 600_000,
 
 async function handleUserLimitChange(interaction, triggerChannel, currentConfig, client) {
     const embed = new EmbedBuilder()
-        .setTitle('User Limit Configuration')
-        .setDescription('Please enter the new user limit (0-99, where 0 = no limit).')
+        .setTitle('Configuración del límite de usuarios')
+        .setDescription('Escribe el nuevo límite (0-99, 0 = sin límite).')
         .addFields(
             {
-                name: 'Current Limit',
-                value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'No limit' : currentConfig.userLimit + ' users'}`,
+                name: 'Límite actual',
+                value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'Sin límite' : currentConfig.userLimit + ' usuarios'}`,
                 inline: false
             }
         )
         .setColor(getColor('info'))
-        .setFooter({ text: 'Type the new limit in the chat below' });
+        .setFooter({ text: 'Escribe el nuevo límite en el chat' });
 
     await interaction.followUp({ embeds: [embed], flags: MessageFlags.Ephemeral });
 
@@ -280,7 +280,7 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
             if (newLimit < 0 || newLimit > 99) {
                 await replyUserError(interaction, {
                     type: ErrorTypes.VALIDATION,
-                    message: 'User limit must be between 0 and 99.'
+                    message: 'El límite debe estar entre 0 y 99.'
                 });
                 return;
             }
@@ -296,7 +296,7 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
             });
 
             await interaction.followUp({
-                embeds: [successEmbed('Limit Updated', `User limit changed to ${newLimit === 0 ? 'No limit' : newLimit + ' users'}`)],
+                embeds: [successEmbed('Límite actualizado', `Límite de usuarios cambiado a ${newLimit === 0 ? 'Sin límite' : newLimit + ' usuarios'}`)],
                 flags: MessageFlags.Ephemeral,
             });
 
@@ -309,8 +309,8 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
             }
             
             const errorMessage = error instanceof TitanBotError
-                ? error.userMessage || 'Could not update the user limit.'
-                : 'Could not update the user limit.';
+                ? error.userMessage || 'No se pudo actualizar el límite.'
+                : 'No se pudo actualizar el límite.';
                 
             await replyUserError(interaction, {
                 type: ErrorTypes.CONFIGURATION,
@@ -323,7 +323,7 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
         if (reason === 'time') {
             replyUserError(interaction, {
                 type: ErrorTypes.RATE_LIMIT,
-                message: 'No valid response received. Update cancelled.'
+                message: 'No hubo una respuesta válida. Actualización cancelada.'
             }).catch(() => {});
         }
     });
@@ -331,22 +331,22 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
 
 async function handleBitrateChange(interaction, triggerChannel, currentConfig, client) {
     const embed = new EmbedBuilder()
-        .setTitle('Bitrate Configuration')
-        .setDescription('Please enter the new bitrate in kbps (8-384).')
+        .setTitle('Configuración del bitrate')
+        .setDescription('Escribe el nuevo bitrate en kbps (8-384).')
         .addFields(
             {
-                name: 'Current Bitrate',
+                name: 'Bitrate actual',
                 value: `${(currentConfig.channelOptions?.[triggerChannel.id]?.bitrate || currentConfig.bitrate) / 1000} kbps`,
                 inline: false
             },
             {
-                name: 'Common Values',
-                value: '• 64 kbps - Normal quality\n• 96 kbps - Good quality\n• 128 kbps - High quality\n• 256 kbps - Very high quality',
+                name: 'Valores habituales',
+                value: '• 64 kbps - Calidad normal\n• 96 kbps - Buena calidad\n• 128 kbps - Alta calidad\n• 256 kbps - Calidad muy alta',
                 inline: false
             }
         )
         .setColor(getColor('info'))
-        .setFooter({ text: 'Type the new bitrate in the chat below' });
+        .setFooter({ text: 'Escribe el nuevo bitrate en el chat' });
 
     await interaction.followUp({ embeds: [embed], flags: MessageFlags.Ephemeral });
 
@@ -363,7 +363,7 @@ async function handleBitrateChange(interaction, triggerChannel, currentConfig, c
             if (newBitrate < 8 || newBitrate > 384) {
                 await replyUserError(interaction, {
                     type: ErrorTypes.VALIDATION,
-                    message: 'Bitrate must be between 8 and 384 kbps.'
+                    message: 'El bitrate debe estar entre 8 y 384 kbps.'
                 });
                 return;
             }
@@ -379,7 +379,7 @@ async function handleBitrateChange(interaction, triggerChannel, currentConfig, c
             });
 
             await interaction.followUp({
-                embeds: [successEmbed('Bitrate Updated', `Bitrate changed to ${newBitrate} kbps`)],
+                embeds: [successEmbed('Bitrate actualizado', `Bitrate cambiado a ${newBitrate} kbps`)],
                 flags: MessageFlags.Ephemeral,
             });
 
@@ -392,8 +392,8 @@ async function handleBitrateChange(interaction, triggerChannel, currentConfig, c
             }
             
             const errorMessage = error instanceof TitanBotError
-                ? error.userMessage || 'Could not update the bitrate.'
-                : 'Could not update the bitrate.';
+                ? error.userMessage || 'No se pudo actualizar el bitrate.'
+                : 'No se pudo actualizar el bitrate.';
                 
             await replyUserError(interaction, {
                 type: ErrorTypes.CONFIGURATION,
@@ -406,7 +406,7 @@ async function handleBitrateChange(interaction, triggerChannel, currentConfig, c
         if (reason === 'time') {
             replyUserError(interaction, {
                 type: ErrorTypes.RATE_LIMIT,
-                message: 'No valid response received. Update cancelled.'
+                message: 'No hubo una respuesta válida. Actualización cancelada.'
             }).catch(() => {});
         }
     });
@@ -414,19 +414,19 @@ async function handleBitrateChange(interaction, triggerChannel, currentConfig, c
 
 async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, client) {
     const embed = new EmbedBuilder()
-        .setTitle('Remove Trigger Channel')
-        .setDescription(`Are you sure you want to remove ${triggerChannel} from the Join to Create system?`)
+        .setTitle('Quitar canal activador')
+        .setDescription(`¿Seguro que quieres quitar ${triggerChannel} de «Unirse para crear»?`)
         .setColor('#ff6600')
-        .setFooter({ text: 'This action cannot be undone' });
+        .setFooter({ text: 'Esta acción no se puede deshacer' });
 
     const row = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId(`confirm_remove_${triggerChannel.id}`)
-            .setLabel('Remove Channel')
+            .setLabel('Eliminar canal')
             .setStyle(ButtonStyle.Danger),
         new ButtonBuilder()
             .setCustomId(`cancel_remove_${triggerChannel.id}`)
-            .setLabel('Cancel')
+            .setLabel('Cancelar')
             .setStyle(ButtonStyle.Secondary)
     );
 
@@ -453,13 +453,13 @@ async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, c
                 
                 if (success) {
                     await buttonInteraction.followUp({
-                        embeds: [successEmbed('Channel Removed', `${triggerChannel} has been removed from the Join to Create system.`)],
+                        embeds: [successEmbed('Canal eliminado', `${triggerChannel} se ha quitado de «Unirse para crear».`)],
                         flags: MessageFlags.Ephemeral,
                     });
                 } else {
                     await replyUserError(buttonInteraction, {
                         type: ErrorTypes.CONFIGURATION,
-                        message: 'Could not remove the trigger channel.'
+                        message: 'No se pudo quitar el canal activador.'
                     });
                 }
             } catch (error) {
@@ -470,8 +470,8 @@ async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, c
                 }
                 
                 const errorMessage = error instanceof TitanBotError
-                    ? error.userMessage || 'An error occurred while removing the trigger channel.'
-                    : 'An error occurred while removing the trigger channel.';
+                    ? error.userMessage || 'Se produjo un error al quitar el canal activador.'
+                    : 'Se produjo un error al quitar el canal activador.';
                     
                 await replyUserError(buttonInteraction, {
                     type: ErrorTypes.CONFIGURATION,
@@ -480,7 +480,7 @@ async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, c
             }
         } else {
             await buttonInteraction.followUp({
-                embeds: [successEmbed('Cancelled', 'Channel removal has been cancelled.')],
+                embeds: [successEmbed('Cancelado', 'Se canceló la eliminación del canal.')],
                 flags: MessageFlags.Ephemeral,
             });
         }
@@ -490,7 +490,7 @@ async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, c
         if (reason === 'time') {
             replyUserError(interaction, {
                 type: ErrorTypes.RATE_LIMIT,
-                message: 'No response received. Removal cancelled.'
+                message: 'No hubo respuesta. Eliminación cancelada.'
             }).catch(() => {});
         }
     });
@@ -500,23 +500,23 @@ async function handleViewSettings(interaction, triggerChannel, currentConfig, cl
     const channelConfig = currentConfig.channelOptions?.[triggerChannel.id] || {};
     
     const embed = new EmbedBuilder()
-        .setTitle('Current Settings')
-        .setDescription(`Configuration for ${triggerChannel}`)
+        .setTitle('Ajustes actuales')
+        .setDescription(`Configuración de ${triggerChannel}`)
         .setColor(getColor('info'))
         .addFields(
             {
-                name: 'Trigger Channel',
+                name: 'Canal activador',
                 value: `${triggerChannel} (${triggerChannel.id})`,
                 inline: false
             },
             {
-                name: 'Channel Name Template',
+                name: 'Plantilla de nombre',
                 value: `\`${channelConfig.nameTemplate || currentConfig.channelNameTemplate}\``,
                 inline: false
             },
             {
-                name: 'User Limit',
-                value: `${channelConfig.userLimit || currentConfig.userLimit === 0 ? 'No limit' : (channelConfig.userLimit || currentConfig.userLimit) + ' users'}`,
+                name: 'Límite de usuarios',
+                value: `${channelConfig.userLimit || currentConfig.userLimit === 0 ? 'Sin límite' : (channelConfig.userLimit || currentConfig.userLimit) + ' usuarios'}`,
                 inline: true
             },
             {
@@ -525,17 +525,17 @@ async function handleViewSettings(interaction, triggerChannel, currentConfig, cl
                 inline: true
             },
             {
-                name: 'Category',
-                value: currentConfig.categoryId ? `<#${currentConfig.categoryId}>` : 'Not set',
+                name: 'Categoría',
+                value: currentConfig.categoryId ? `<#${currentConfig.categoryId}>` : 'Sin definir',
                 inline: true
             },
             {
-                name: 'System Status',
-                value: currentConfig.enabled ? '✅ Enabled' : '❌ Disabled',
+                name: 'Estado del sistema',
+                value: currentConfig.enabled ? '✅ Activado' : '❌ Desactivado',
                 inline: true
             },
             {
-                name: 'Active Temporary Channels',
+                name: 'Canales temporales activos',
                 value: Object.keys(currentConfig.temporaryChannels || {}).length.toString(),
                 inline: true
             }

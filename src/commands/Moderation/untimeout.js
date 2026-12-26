@@ -8,11 +8,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("untimeout")
-        .setDescription("Remove timeout from a user")
+        .setDescription("Quita el aislamiento a un usuario")
         .addUserOption((option) =>
             option
                 .setName("target")
-                .setDescription("User to untimeout")
+                .setDescription("Usuario a quien quitar el aislamiento")
                 .setRequired(true),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers),
@@ -34,18 +34,18 @@ export default {
 
         if (!targetUser) {
             throw new TitanBotError(
-                'Missing target user',
+                'Falta el usuario',
                 ErrorTypes.USER_INPUT,
-                'You must specify a user to untimeout.',
+                'Debes indicar a quién quitar el aislamiento.',
                 { subtype: 'invalid_user' },
             );
         }
 
         if (!member) {
             throw new TitanBotError(
-                "Target not found",
+                "Usuario no encontrado",
                 ErrorTypes.USER_INPUT,
-                "The target user is not currently in this server.",
+                "Ese usuario no está en este servidor.",
             );
         }
 
@@ -58,7 +58,7 @@ export default {
         await InteractionHelper.safeEditReply(interaction, {
             embeds: [
                 successEmbed(
-                    `🔓 **Removed timeout** from ${targetUser.tag}`,
+                    `🔓 **Aislamiento retirado** a ${targetUser.tag}`,
                 ),
             ],
         });

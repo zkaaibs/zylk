@@ -58,12 +58,12 @@ export const addXp = wrapServiceBoundary(async function addXp(client, guild, mem
           guildId: guild.id,
           eventType: EVENT_TYPES.LEVELING_LEVELUP,
           data: {
-            title: 'Level Up',
+            title: 'Subida de nivel',
             lines: [
-              formatLogLine('Member', `${member.user.tag} (\`${member.user.id}\`)`),
-              formatLogLine('New Level', levelData.level.toString()),
-              formatLogLine('Levels Gained', (levelData.level - initialLevel).toString()),
-              formatLogLine('Total XP', levelData.totalXp.toString()),
+              formatLogLine('Miembro', `${member.user.tag} (\`${member.user.id}\`)`),
+              formatLogLine('Nuevo nivel', levelData.level.toString()),
+              formatLogLine('Niveles ganados', (levelData.level - initialLevel).toString()),
+              formatLogLine('XP total', levelData.totalXp.toString()),
             ],
             userId: member.user.id,
           },
@@ -86,7 +86,7 @@ export const addXp = wrapServiceBoundary(async function addXp(client, guild, mem
 }, {
   service: 'xpSystem',
   operation: 'addXp',
-  userMessage: 'Failed to award XP. Please try again.',
+  userMessage: 'No se pudo dar XP. Inténtalo de nuevo.',
 });
 
 async function awardRoleReward(guild, member, roleId, level) {
@@ -102,7 +102,7 @@ async function awardRoleReward(guild, member, roleId, level) {
       return;
     }
 
-    await member.roles.add(role, `Level ${level} reward`);
+    await member.roles.add(role, `Recompensa del nivel ${level}`);
     logger.info(`✅ Awarded role ${role.name} to ${member.user.tag} for reaching level ${level}`);
   } catch (error) {
     logger.error(`Failed to award role reward to ${member.user.id}:`, error);

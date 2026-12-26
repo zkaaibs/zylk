@@ -1,9 +1,9 @@
 export const shopItems = [
     {
         id: 'extra_work',
-        name: 'Extra Work Shift',
+        name: 'Turno extra',
         price: 5000,
-        description: 'Allows 1 extra use of the `/work` command.',
+        description: 'Permite 1 uso extra de `/work`.',
         type: 'consumable',
         maxQuantity: 5,
 cooldown: 86400000,
@@ -15,9 +15,9 @@ cooldown: 86400000,
     },
     {
         id: 'bank_upgrade_1',
-        name: 'Bank Upgrade I',
+        name: 'Mejora de banco I',
         price: 15000,
-        description: 'Increases bank capacity and allows more funds to be deposited.',
+        description: 'Amplía la capacidad del banco.',
         type: 'upgrade',
         maxLevel: 5,
         effect: {
@@ -27,9 +27,9 @@ cooldown: 86400000,
     },
     {
         id: 'diamond_pickaxe',
-        name: 'Diamond Pickaxe',
+        name: 'Pico de diamante',
         price: 50000,
-        description: 'Increases yield from `/mine`',
+        description: 'Aumenta lo que obtienes con `/mine`',
         type: 'tool',
         durability: 100,
         effect: {
@@ -39,9 +39,9 @@ cooldown: 86400000,
     },
     {
         id: 'premium_role',
-        name: 'Premium Server Role',
+        name: 'Rol premium del servidor',
         price: 15000,
-        description: 'A special role granting a fancy color and a 10% daily bonus.',
+        description: 'Rol especial con color propio y un 10 % de bono diario.',
         type: 'role',
 roleId: null,
         effect: {
@@ -51,9 +51,9 @@ roleId: null,
     },
     {
         id: 'lucky_clover',
-        name: 'Lucky Clover',
+        name: 'Trébol de la suerte',
         price: 10000,
-        description: 'Increases the chance of winning a higher payout on `/gamble` once.',
+        description: 'Aumenta una vez la probabilidad de ganar en `/gamble`.',
         type: 'consumable',
         maxQuantity: 10,
         effect: {
@@ -64,9 +64,9 @@ roleId: null,
     },
     {
         id: 'fishing_rod',
-        name: '🎣 Fishing Rod',
+        name: '🎣 Caña de pescar',
         price: 5000,
-        description: 'Used for fishing commands',
+        description: 'Se usa en los comandos de pesca',
         type: 'tool',
         durability: 100,
         effect: {
@@ -76,9 +76,9 @@ roleId: null,
     },
     {
         id: 'pickaxe',
-        name: '⛏️ Pickaxe',
+        name: '⛏️ Pico',
         price: 7500,
-        description: 'Used for mining commands',
+        description: 'Se usa en los comandos de minería',
         type: 'tool',
         durability: 100,
         effect: {
@@ -88,9 +88,9 @@ roleId: null,
     },
     {
         id: 'laptop',
-        name: '💻 Laptop',
+        name: '💻 Portátil',
         price: 15000,
-        description: 'Increases work earnings',
+        description: 'Aumenta las ganancias del trabajo',
         type: 'tool',
         durability: 200,
         effect: {
@@ -100,9 +100,9 @@ roleId: null,
     },
     {
         id: 'lucky_charm',
-        name: '🍀 Lucky Charm',
+        name: '🍀 Amuleto de la suerte',
         price: 10000,
-        description: 'Increases luck for gambling. Has 3 uses before being consumed.',
+        description: 'Aumenta la suerte al apostar. 3 usos.',
         type: 'consumable',
         maxQuantity: 10,
         effect: {
@@ -113,9 +113,9 @@ roleId: null,
     },
     {
         id: 'bank_note',
-        name: '📜 Bank Note',
+        name: '📜 Pagaré',
         price: 25000,
-        description: 'Increases bank capacity by 10,000. Can be purchased multiple times.',
+        description: 'Amplía el banco en 10.000. Se puede comprar varias veces.',
         type: 'tool',
         durability: null,
         effect: {
@@ -125,9 +125,9 @@ roleId: null,
     },
     {
         id: 'personal_safe',
-        name: '🔒 Personal Safe',
+        name: '🔒 Caja fuerte personal',
         price: 30000,
-        description: 'Protects your money from theft. Prevents others from robbing you.',
+        description: 'Protege tu dinero: nadie podrá robarte.',
         type: 'tool',
         durability: null,
         effect: {
@@ -153,7 +153,7 @@ export function getItemPrice(itemId) {
 export function validatePurchase(itemId, userData) {
     const item = getItemById(itemId);
     if (!item) {
-        return { valid: false, reason: 'Item not found' };
+        return { valid: false, reason: 'Artículo no encontrado' };
     }
 
     const inventory = userData.inventory || {};
@@ -164,7 +164,7 @@ export function validatePurchase(itemId, userData) {
         if (currentQuantity >= item.maxQuantity) {
             return { 
                 valid: false, 
-                reason: `You can only have a maximum of ${item.maxQuantity} ${item.name}s` 
+                reason: `Solo puedes tener un máximo de ${item.maxQuantity} ${item.name}` 
             };
         }
     }
@@ -174,7 +174,7 @@ export function validatePurchase(itemId, userData) {
         if (upgrades[itemId]) {
             return { 
                 valid: false, 
-                reason: `You've already purchased ${item.name}` 
+                reason: `Ya has comprado ${item.name}` 
             };
         }
     }
@@ -185,7 +185,7 @@ export function validatePurchase(itemId, userData) {
         if (itemId !== 'bank_note' && currentQuantity > 0) {
             return { 
                 valid: false, 
-                reason: `You already have a ${item.name}` 
+                reason: `Ya tienes ${item.name}` 
             };
         }
     }
@@ -194,7 +194,7 @@ export function validatePurchase(itemId, userData) {
         if (userData.roles?.includes(item.roleId)) {
             return { 
                 valid: false, 
-                reason: `You already have the ${item.name} role` 
+                reason: `Ya tienes el rol ${item.name}` 
             };
         }
     }

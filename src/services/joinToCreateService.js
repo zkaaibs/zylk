@@ -32,7 +32,7 @@ export function validateChannelNameTemplate(template) {
         throw new TitanBotError(
             'Invalid channel template: must be a non-empty string',
             ErrorTypes.VALIDATION,
-            'Channel name template must be valid text.'
+            'La plantilla del nombre debe ser un texto válido.'
         );
     }
 
@@ -42,7 +42,7 @@ export function validateChannelNameTemplate(template) {
         throw new TitanBotError(
             'Channel template exceeds maximum length',
             ErrorTypes.VALIDATION,
-            `Channel name template cannot exceed ${CHANNEL_NAME_MAX_LENGTH} characters.`
+            `La plantilla no puede superar ${CHANNEL_NAME_MAX_LENGTH} caracteres.`
         );
     }
 
@@ -50,7 +50,7 @@ export function validateChannelNameTemplate(template) {
         throw new TitanBotError(
             'Channel template contains forbidden characters',
             ErrorTypes.VALIDATION,
-            'Channel template cannot contain @, #, :, or backtick characters.'
+            'La plantilla no puede contener @, #, : ni acentos graves.'
         );
     }
 
@@ -60,7 +60,7 @@ export function validateChannelNameTemplate(template) {
             throw new TitanBotError(
                 'Channel template contains unknown placeholders',
                 ErrorTypes.VALIDATION,
-                `Unknown placeholder: ${placeholder}. Allowed placeholders are ${Array.from(ALLOWED_TEMPLATE_PLACEHOLDERS).join(', ')}`
+                `Marcador desconocido: ${placeholder}. Los permitidos son ${Array.from(ALLOWED_TEMPLATE_PLACEHOLDERS).join(', ')}`
             );
         }
     }
@@ -75,7 +75,7 @@ export function validateBitrate(bitrate) {
         throw new TitanBotError(
             'Bitrate must be a valid number',
             ErrorTypes.VALIDATION,
-            'Please enter a valid number for bitrate.'
+            'Escribe un número válido para el bitrate.'
         );
     }
 
@@ -83,7 +83,7 @@ export function validateBitrate(bitrate) {
         throw new TitanBotError(
             'Bitrate out of valid range',
             ErrorTypes.VALIDATION,
-            'Bitrate must be between 8 and 384 kbps.'
+            'El bitrate debe estar entre 8 y 384 kbps.'
         );
     }
 
@@ -97,7 +97,7 @@ export function validateUserLimit(limit) {
         throw new TitanBotError(
             'User limit must be a valid number',
             ErrorTypes.VALIDATION,
-            'Please enter a valid number for user limit.'
+            'Escribe un número válido para el límite.'
         );
     }
 
@@ -105,7 +105,7 @@ export function validateUserLimit(limit) {
         throw new TitanBotError(
             'User limit out of valid range',
             ErrorTypes.VALIDATION,
-            'User limit must be between 0 (no limit) and 99.'
+            'El límite debe estar entre 0 (sin límite) y 99.'
         );
     }
 
@@ -127,7 +127,7 @@ export function formatChannelName(template, variables) {
         const sanitized = {};
         for (const [key, value] of Object.entries(variables)) {
             if (value === null || value === undefined) {
-                sanitized[key] = 'Unknown';
+                sanitized[key] = 'Desconocido';
             } else {
                 
                 sanitized[key] = String(value)
@@ -140,14 +140,14 @@ export function formatChannelName(template, variables) {
         }
 
         const replacements = {
-            '{username}': sanitized.username || 'User',
+            '{username}': sanitized.username || 'Usuario',
             '{user_tag}': sanitized.userTag || 'User#0000',
-            '{displayName}': sanitized.displayName || 'User',
-            '{display_name}': sanitized.displayName || 'User',
+            '{displayName}': sanitized.displayName || 'Usuario',
+            '{display_name}': sanitized.displayName || 'Usuario',
             '{guildName}': sanitized.guildName || 'Server',
             '{guild_name}': sanitized.guildName || 'Server',
-            '{channelName}': sanitized.channelName || 'Voice Channel',
-            '{channel_name}': sanitized.channelName || 'Voice Channel',
+            '{channelName}': sanitized.channelName || 'Canal de voz',
+            '{channel_name}': sanitized.channelName || 'Canal de voz',
         };
 
         let formatted = safeTemplate;
@@ -163,7 +163,7 @@ export function formatChannelName(template, variables) {
             .trim();
 
         if (formatted.length === 0) {
-            formatted = 'Voice Channel';
+            formatted = 'Canal de voz';
         } else if (formatted.length > CHANNEL_NAME_MAX_LENGTH) {
             formatted = formatted.substring(0, CHANNEL_NAME_MAX_LENGTH);
         }
@@ -183,7 +183,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
             throw new TitanBotError(
                 'Database service not available',
                 ErrorTypes.DATABASE,
-                'System error occurred. Please try again.'
+                'Error del sistema. Inténtalo de nuevo.'
             );
         }
 
@@ -191,7 +191,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
             throw new TitanBotError(
                 'Missing required guild or channel ID',
                 ErrorTypes.VALIDATION,
-                'Invalid guild or channel information provided.'
+                'Información de servidor o canal no válida.'
             );
         }
 
@@ -211,7 +211,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
             throw new TitanBotError(
                 'Channel already configured as Join to Create trigger',
                 ErrorTypes.VALIDATION,
-                'This channel is already set up as a Join to Create trigger.'
+                'Este canal ya es un activador de «Unirse para crear».'
             );
         }
 
@@ -219,7 +219,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
             throw new TitanBotError(
                 'Guild already has a Join to Create trigger configured',
                 ErrorTypes.VALIDATION,
-                'This server already has a Join to Create channel configured. Use `/jointocreate dashboard` to modify it, or remove it before creating a new one.',
+                'Este servidor ya tiene un canal «Unirse para crear». Usa `/jointocreate dashboard` o elimínalo antes de crear otro.',
                 {
                     guildId,
                     existingTriggerChannelId: config.triggerChannels[0],
@@ -250,7 +250,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
             throw new TitanBotError(
                 'Failed to save Join to Create configuration',
                 ErrorTypes.DATABASE,
-                'Failed to set up Join to Create system. Please try again.'
+                'No se pudo configurar «Unirse para crear». Inténtalo de nuevo.'
             );
         }
 
@@ -265,7 +265,7 @@ export async function initializeJoinToCreate(client, guildId, channelId, options
         throw new TitanBotError(
             `Failed to initialize Join to Create: ${error.message}`,
             ErrorTypes.DATABASE,
-            'Failed to set up Join to Create system.'
+            'No se pudo configurar «Unirse para crear».'
         );
     }
 }
@@ -276,7 +276,7 @@ export async function updateChannelConfig(client, guildId, channelId, updates) {
             throw new TitanBotError(
                 'Database service not available',
                 ErrorTypes.DATABASE,
-                'Database service is currently unavailable. Please try again later.'
+                'La base de datos no está disponible. Inténtalo más tarde.'
             );
         }
 
@@ -286,7 +286,7 @@ export async function updateChannelConfig(client, guildId, channelId, updates) {
             throw new TitanBotError(
                 'Channel is not configured as a Join to Create trigger',
                 ErrorTypes.VALIDATION,
-                'This channel is not set up as a Join to Create trigger.'
+                'Este canal no es un activador de «Unirse para crear».'
             );
         }
 
@@ -325,7 +325,7 @@ export async function updateChannelConfig(client, guildId, channelId, updates) {
         throw new TitanBotError(
             `Failed to update channel config: ${error.message}`,
             ErrorTypes.DATABASE,
-            'Failed to update configuration.'
+            'No se pudo actualizar la configuración.'
         );
     }
 }
@@ -336,7 +336,7 @@ export async function removeTriggerChannel(client, guildId, channelId) {
             throw new TitanBotError(
                 'Database service not available',
                 ErrorTypes.DATABASE,
-                'Database service is currently unavailable. Please try again later.'
+                'La base de datos no está disponible. Inténtalo más tarde.'
             );
         }
 
@@ -347,7 +347,7 @@ export async function removeTriggerChannel(client, guildId, channelId) {
             throw new TitanBotError(
                 'Channel not found in Join to Create triggers',
                 ErrorTypes.VALIDATION,
-                'This channel is not configured as a Join to Create trigger.'
+                'Este canal no está configurado como activador.'
             );
         }
 
@@ -379,7 +379,7 @@ export async function removeTriggerChannel(client, guildId, channelId) {
         throw new TitanBotError(
             `Failed to remove trigger channel: ${error.message}`,
             ErrorTypes.DATABASE,
-            'Failed to remove trigger channel.'
+            'No se pudo quitar el canal activador.'
         );
     }
 }
@@ -390,7 +390,7 @@ export async function getConfiguration(client, guildId) {
             throw new TitanBotError(
                 'Database service not available',
                 ErrorTypes.DATABASE,
-                'Database service is currently unavailable. Please try again later.'
+                'La base de datos no está disponible. Inténtalo más tarde.'
             );
         }
 
@@ -403,7 +403,7 @@ export async function getConfiguration(client, guildId) {
         throw new TitanBotError(
             `Failed to retrieve configuration: ${error.message}`,
             ErrorTypes.DATABASE,
-            'Failed to retrieve settings.'
+            'No se pudieron obtener los ajustes.'
         );
     }
 }
@@ -426,7 +426,7 @@ export async function getChannelConfiguration(client, guildId, channelId) {
             throw new TitanBotError(
                 'Channel is not a valid Join to Create trigger',
                 ErrorTypes.VALIDATION,
-                'This channel is not set up as a Join to Create trigger.'
+                'Este canal no es un activador de «Unirse para crear».'
             );
         }
 
@@ -442,7 +442,7 @@ export async function getChannelConfiguration(client, guildId, channelId) {
         throw new TitanBotError(
             `Failed to get channel configuration: ${error.message}`,
             ErrorTypes.DATABASE,
-            'Failed to retrieve channel configuration. Please try again.'
+            'No se pudo obtener la configuración del canal. Inténtalo de nuevo.'
         );
     }
 }
@@ -466,10 +466,10 @@ export async function logConfigurationChange(client, guildId, userId, action, de
             guildId,
             eventType: EVENT_TYPES.COUNTER_CONFIG,
             data: {
-                title: 'Join to Create Updated',
+                title: '«Unirse para crear» actualizado',
                 lines: [
-                    formatLogLine('Action', action),
-                    formatLogLine('Details', typeof details === 'string' ? details : JSON.stringify(details)),
+                    formatLogLine('Acción', action),
+                    formatLogLine('Detalles', typeof details === 'string' ? details : JSON.stringify(details)),
                 ],
                 userId,
             },
@@ -505,7 +505,7 @@ export async function createTemporaryChannel(guild, member, options = {}) {
             validateBitrate(bitrate / 1000);
         }
 
-        const channelName = formatChannelName(nameTemplate || '{username}\'s Room', {
+        const channelName = formatChannelName(nameTemplate || 'Sala de {username}', {
             username: member.user.username,
             displayName: member.displayName,
             userTag: member.user.tag,
@@ -545,7 +545,7 @@ export async function createTemporaryChannel(guild, member, options = {}) {
         throw new TitanBotError(
             `Failed to create temporary channel: ${error.message}`,
             ErrorTypes.DISCORD_API,
-            'Failed to create your temporary voice channel. Please contact an administrator.'
+            'No se pudo crear tu canal de voz temporal. Contacta con un administrador.'
         );
     }
 }

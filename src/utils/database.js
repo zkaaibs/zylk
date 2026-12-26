@@ -206,11 +206,11 @@ export async function deleteBirthday(client, guildId, userId) {
 
 export function getMonthName(monthNum) {
     const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
     ];
     const index = Math.max(0, Math.min(monthNum - 1, 11));
-    return monthNum >= 1 && monthNum <= 12 ? months[index] : 'Invalid Month';
+    return monthNum >= 1 && monthNum <= 12 ? months[index] : 'Mes no válido';
 }
 
 function isPostgresSqlReady(dbWrapper) {
@@ -343,23 +343,23 @@ function normalizeWelcomeConfig(raw = {}) {
     const channelId = base.channelId ?? null;
     const goodbyeChannelId = base.goodbyeChannelId ?? null;
 
-    const welcomeMessage = base.welcomeMessage ?? "Welcome {user} to {server}!";
-    const leaveMessage = base.leaveMessage ?? "{user.tag} has left the server.";
+    const welcomeMessage = base.welcomeMessage ?? "¡Te damos la bienvenida a {server}, {user}!";
+    const leaveMessage = base.leaveMessage ?? "{user.tag} ha salido del servidor.";
 
     const welcomeEmbed = base.welcomeEmbed ?? {
-        title: "🎉 Welcome!",
-        description: "Welcome {user} to {server}!",
+        title: "🎉 ¡Bienvenido!",
+        description: "¡Te damos la bienvenida a {server}, {user}!",
         color: getColor("success"),
         thumbnail: true,
-        footer: "Welcome to {server}!"
+        footer: "¡Te damos la bienvenida a {server}!"
     };
 
     const leaveEmbed = base.leaveEmbed ?? {
-        title: "👋 Goodbye",
-        description: "{user.tag} has left the server.",
+        title: "👋 Adiós",
+        description: "{user.tag} ha salido del servidor.",
         color: getColor("error"),
         thumbnail: true,
-        footer: "Goodbye from {server}!"
+        footer: "¡Adiós desde {server}!"
     };
 
     const roleIds = Array.isArray(base.roleIds) ? base.roleIds : [];
@@ -1012,7 +1012,7 @@ export async function getJoinToCreateConfig(client, guildId) {
             enabled: false,
             triggerChannels: [],
             categoryId: null,
-            channelNameTemplate: "{username}'s Room",
+            channelNameTemplate: "Sala de {username}",
             userLimit: 0,
             bitrate: 64000,
             temporaryChannels: {}
@@ -1028,7 +1028,7 @@ export async function getJoinToCreateConfig(client, guildId) {
             enabled: unwrapped.enabled || false,
             triggerChannels: unwrapped.triggerChannels || [],
             categoryId: unwrapped.categoryId || null,
-            channelNameTemplate: unwrapped.channelNameTemplate || "{username}'s Room",
+            channelNameTemplate: unwrapped.channelNameTemplate || "Sala de {username}",
             userLimit: unwrapped.userLimit || 0,
             bitrate: unwrapped.bitrate || 64000,
             temporaryChannels: unwrapped.temporaryChannels || {},
@@ -1040,7 +1040,7 @@ export async function getJoinToCreateConfig(client, guildId) {
             enabled: false,
             triggerChannels: [],
             categoryId: null,
-            channelNameTemplate: "{username}'s Room",
+            channelNameTemplate: "Sala de {username}",
             userLimit: 0,
             bitrate: 64000,
             temporaryChannels: {}
@@ -1174,11 +1174,11 @@ export function formatChannelName(template, variables) {
     let formatted = template;
     
     const replacements = {
-        '{username}': variables.username || 'User',
+        '{username}': variables.username || 'Usuario',
         '{user_tag}': variables.userTag || 'User#0000',
-        '{display_name}': variables.displayName || 'User',
+        '{display_name}': variables.displayName || 'Usuario',
         '{guild_name}': variables.guildName || 'Server',
-        '{channel_name}': variables.channelName || 'Voice Channel'
+        '{channel_name}': variables.channelName || 'Canal de voz'
     };
     
     for (const [placeholder, value] of Object.entries(replacements)) {
@@ -1188,7 +1188,7 @@ export function formatChannelName(template, variables) {
     formatted = formatted.replace(/[^\w\s-]/g, '').trim();
 formatted = formatted.substring(0, 100);
     
-    return formatted || 'Voice Channel';
+    return formatted || 'Canal de voz';
 }
 
 function generateCaseId() {

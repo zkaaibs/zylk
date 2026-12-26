@@ -120,7 +120,7 @@ export async function resolveUserAuthor(client, userId) {
     };
   } catch {
     return {
-      name: `User ${userId}`,
+      name: `Usuario ${userId}`,
     };
   }
 }
@@ -178,7 +178,7 @@ const MAX_DISPLAYED_ROLE_PERMISSIONS = 5;
 export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) {
   const fields = [
     {
-      name: 'Role Name',
+      name: 'Nombre del rol',
       value: role.name,
       inline: true
     },
@@ -188,7 +188,7 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
       inline: true
     },
     {
-      name: 'Role ID',
+      name: 'ID del rol',
       value: role.id,
       inline: true
     }
@@ -198,9 +198,9 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
   if (permissions.length > 0) {
     const displayPerms = permissions.slice(0, MAX_DISPLAYED_ROLE_PERMISSIONS).join(',');
     fields.push({
-      name: 'Permissions',
+      name: 'Permisos',
       value: permissions.length > MAX_DISPLAYED_ROLE_PERMISSIONS
-        ? `${displayPerms}... (+${permissions.length - MAX_DISPLAYED_ROLE_PERMISSIONS} more)`
+        ? `${displayPerms}... (+${permissions.length - MAX_DISPLAYED_ROLE_PERMISSIONS} más)`
         : displayPerms,
       inline: false
     });
@@ -208,17 +208,17 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
 
   fields.push(
     {
-      name: 'Hoisted',
-      value: role.hoist ? 'Yes' : 'No',
+      name: 'Destacado',
+      value: role.hoist ? 'Sí' : 'No',
       inline: true
     },
     {
-      name: 'Managed',
-      value: role.managed ? 'Yes (Bot role)' : 'No',
+      name: 'Gestionado',
+      value: role.managed ? 'Sí (rol de bot)' : 'No',
       inline: true
     },
     {
-      name: 'Position',
+      name: 'Posición',
       value: role.position.toString(),
       inline: true
     }
@@ -226,7 +226,7 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
 
   if (includeMemberCount) {
     fields.push({
-      name: 'Members with Role',
+      name: 'Miembros con el rol',
       value: role.members.size.toString(),
       inline: true
     });

@@ -38,7 +38,7 @@ export function validateChatInputPayloadOrThrow(interaction, context = {}) {
   throw createError(
     'Invalid command input payload',
     ErrorTypes.VALIDATION,
-    'One or more command inputs are invalid. Please review your options and try again.',
+    'Algunos datos del comando no son válidos. Revisa las opciones.',
     {
       ...context,
       errorCode: 'VALIDATION_FAILED',

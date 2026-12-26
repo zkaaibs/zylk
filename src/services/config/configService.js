@@ -101,7 +101,7 @@ class ConfigService {
             throw createError(
                 'Invalid setting key',
                 ErrorTypes.VALIDATION,
-                'Setting key must be a non-empty string.',
+                'La clave del ajuste no puede estar vacía.',
                 { key }
             );
         }
@@ -110,7 +110,7 @@ class ConfigService {
             throw createError(
                 'Unsafe setting key',
                 ErrorTypes.VALIDATION,
-                'This setting key is not allowed for security reasons.',
+                'Este ajuste no está permitido por seguridad.',
                 { key }
             );
         }
@@ -137,7 +137,7 @@ class ConfigService {
                 throw createError(
                     'Invalid configuration value',
                     ErrorTypes.VALIDATION,
-                    'Provided configuration value is invalid.',
+                    'El valor de configuración no es válido.',
                     {
                         key,
                         errorCode: 'VALIDATION_FAILED',
@@ -156,7 +156,7 @@ class ConfigService {
                 throw createError(
                     'Invalid channel',
                     ErrorTypes.VALIDATION,
-                    'Channel ID must be a string.',
+                    'El ID del canal debe ser texto.',
                     { key, provided: typeof value }
                 );
             }
@@ -168,7 +168,7 @@ class ConfigService {
                 throw createError(
                     'Channel not found',
                     ErrorTypes.VALIDATION,
-                    'The specified channel does not exist.',
+                    'El canal indicado no existe.',
                     { key, channelId }
                 );
             }
@@ -177,7 +177,7 @@ class ConfigService {
                 throw createError(
                     'Invalid channel type',
                     ErrorTypes.VALIDATION,
-                    'Only text channels are allowed.',
+                    'Solo se permiten canales de texto.',
                     { key, channelId, channelType: channel.type }
                 );
             }
@@ -190,7 +190,7 @@ class ConfigService {
                 throw createError(
                     'Invalid role',
                     ErrorTypes.VALIDATION,
-                    'Role ID must be a string.',
+                    'El ID del rol debe ser texto.',
                     { key, provided: typeof value }
                 );
             }
@@ -200,9 +200,9 @@ class ConfigService {
 
             if (!role) {
                 throw createError(
-                    'Role not found',
+                    'Rol no encontrado',
                     ErrorTypes.VALIDATION,
-                    'The specified role does not exist.',
+                    'El rol indicado no existe.',
                     { key, roleId }
                 );
             }
@@ -212,7 +212,7 @@ class ConfigService {
                 throw createError(
                     'Role too high',
                     ErrorTypes.VALIDATION,
-                    "Can't set roles higher than my highest role.",
+                    "No se pueden definir roles por encima de mi rol más alto.",
                     { key, roleId, rolePosition: role.position }
                 );
             }
@@ -225,7 +225,7 @@ class ConfigService {
                 throw createError(
                     'Invalid value type',
                     ErrorTypes.VALIDATION,
-                    'Value must be a string.',
+                    'El valor debe ser texto.',
                     { key, provided: typeof value }
                 );
             }
@@ -235,7 +235,7 @@ class ConfigService {
                 throw createError(
                     'Value too long',
                     ErrorTypes.VALIDATION,
-                    `Value cannot exceed **${rule.maxLength}** characters.`,
+                    `El valor no puede superar **${rule.maxLength}** caracteres.`,
                     { key, current: length, max: rule.maxLength }
                 );
             }
@@ -244,7 +244,7 @@ class ConfigService {
                 throw createError(
                     'Value too short',
                     ErrorTypes.VALIDATION,
-                    `Value must be at least **${rule.minLength}** character(s).`,
+                    `El valor debe tener al menos **${rule.minLength}** carácter(es).`,
                     { key, current: length, min: rule.minLength }
                 );
             }
@@ -257,7 +257,7 @@ class ConfigService {
                 throw createError(
                     'Invalid value type',
                     ErrorTypes.VALIDATION,
-                    'Value must be a number.',
+                    'El valor debe ser un número.',
                     { key, provided: typeof value }
                 );
             }
@@ -266,7 +266,7 @@ class ConfigService {
                 throw createError(
                     'Value too low',
                     ErrorTypes.VALIDATION,
-                    `Value must be at least **${rule.min}**.`,
+                    `El valor debe ser como mínimo **${rule.min}**.`,
                     { key, value, min: rule.min }
                 );
             }
@@ -275,7 +275,7 @@ class ConfigService {
                 throw createError(
                     'Value too high',
                     ErrorTypes.VALIDATION,
-                    `Value cannot exceed **${rule.max}**.`,
+                    `El valor no puede superar **${rule.max}**.`,
                     { key, value, max: rule.max }
                 );
             }
@@ -288,7 +288,7 @@ class ConfigService {
                 throw createError(
                     'Invalid value type',
                     ErrorTypes.VALIDATION,
-                    'Value must be true or false.',
+                    'El valor debe ser verdadero o falso.',
                     { key, provided: typeof value }
                 );
             }
@@ -301,7 +301,7 @@ class ConfigService {
                 throw createError(
                     'Invalid value type',
                     ErrorTypes.VALIDATION,
-                    'Value must be an object.',
+                    'El valor debe ser un objeto.',
                     { key, provided: typeof value }
                 );
             }
@@ -351,7 +351,7 @@ class ConfigService {
             throw createError(
                 'Protected setting',
                 ErrorTypes.VALIDATION,
-                `The setting **${key}** cannot be modified.`,
+                `El ajuste **${key}** no se puede modificar.`,
                 { key }
             );
         }
@@ -361,7 +361,7 @@ class ConfigService {
             throw createError(
                 'Guild not found',
                 ErrorTypes.VALIDATION,
-                'Guild does not exist.',
+                'El servidor no existe.',
                 { guildId }
             );
         }
@@ -426,7 +426,7 @@ class ConfigService {
             throw createError(
                 'Guild not found',
                 ErrorTypes.VALIDATION,
-                'Guild does not exist.',
+                'El servidor no existe.',
                 { guildId }
             );
         }
@@ -439,7 +439,7 @@ class ConfigService {
                 this.validateConfigKeySafety(key);
 
                 if (this.PROTECTED_SETTINGS.includes(key)) {
-                    validationErrors.push(`${key}: Protected setting cannot be modified`);
+                    validationErrors.push(`${key}: el ajuste protegido no se puede modificar`);
                     continue;
                 }
 
@@ -458,7 +458,8 @@ class ConfigService {
             throw createError(
                 'Validation failed',
                 ErrorTypes.VALIDATION,
-                `Some settings failed validation:\n• ${validationErrors.join('\n• ')}`,
+                `Algunos ajustes no son válidos:
+• ${validationErrors.join('\n• ')}`,
                 { errors: validationErrors }
             );
         }
@@ -568,7 +569,7 @@ class ConfigService {
             throw createError(
                 'Guild not found',
                 ErrorTypes.VALIDATION,
-                'Guild does not exist.',
+                'El servidor no existe.',
                 { guildId }
             );
         }
@@ -585,14 +586,14 @@ class ConfigService {
                 const channel = guild.channels.cache.get(value);
                 summary[key] = {
                     id: value,
-                    name: channel?.name || 'Unknown',
+                    name: channel?.name || 'Desconocido',
                     status: channel ? 'Valid' : 'Missing'
                 };
             } else if (rule.type === 'role' && value) {
                 const role = guild.roles.cache.get(value);
                 summary[key] = {
                     id: value,
-                    name: role?.name || 'Unknown',
+                    name: role?.name || 'Desconocido',
                     status: role ? 'Valid' : 'Missing'
                 };
             } else {
@@ -619,7 +620,7 @@ wrapServiceClassMethods(ConfigService, (methodName) => ({
     service: 'ConfigService',
     operation: methodName,
     message: `Configuration service operation failed: ${methodName}`,
-    userMessage: 'A configuration operation failed. Please try again in a moment.'
+    userMessage: 'Falló una operación de configuración. Inténtalo de nuevo.'
 }));
 
 export default ConfigService;

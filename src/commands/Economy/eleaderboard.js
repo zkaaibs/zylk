@@ -8,7 +8,7 @@ import { getEconomyPrefix } from '../../utils/database.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("eleaderboard")
-        .setDescription("View the server's top 10 richest users.")
+        .setDescription("Ver los 10 usuarios más ricos del servidor.")
         .setDMPermission(false),
 
     execute: withErrorHandling(async (interaction, config, client) => {
@@ -29,9 +29,9 @@ export default {
 
             if (allKeys.length === 0) {
                 throw createError(
-                    "No economy data found",
+                    "No hay datos de economía",
                     ErrorTypes.VALIDATION,
-                    "No economy data found for this server."
+                    "No hay datos de economía para este servidor."
                 );
             }
 
@@ -76,12 +76,12 @@ export default {
 
             const description = leaderboardEntries.length > 0
                 ? leaderboardEntries.join("\n")
-                : "No economy data is available for this server yet.";
+                : "Este servidor todavía no tiene datos de economía.";
 
             const embed = createEmbed({
-                title: `Economy Leaderboard`,
+                title: `Clasificación de economía`,
                 description,
-                footer: `Your Rank: ${userRank > 0 ?`#${userRank}`: "No ranking data available"}`,
+                footer: `Tu puesto: ${userRank > 0 ?`#${userRank}`: "No hay datos de clasificación"}`,
             });
 
             await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });
